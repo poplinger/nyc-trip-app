@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map spike</title><link rel="stylesheet" href="vendor/leaflet.css">
+<style>html,body,#map{height:100%;margin:0;background:#0b1020}</style></head>
+<body><div id="map"></div><p id="status">loading</p>
+<script src="vendor/leaflet.js"></script><script src="vendor/pmtiles.js"></script>
+<script>
+navigator.serviceWorker.register('sw-map.js');
+async function getMapBlob(){
+  const cache = await caches.open('map-v1');
+  let r = await cache.match('test.pmtiles');
+  if (!r) { const net = await fetch('test.pmtiles'); await cache.put('test.pmtiles', net.clone()); r = net; }
+  return r.blob();
+}
+(async () => {
+  const blob = await getMapBlob();
+  const p = new pmtiles.PMTiles(new pmtiles.FileSource(new File([blob], 'test.pmtiles')));
+  const map = L.map('map').setView([40.7812, -73.9665], 14);
+  const Layer = L.GridLayer.extend({ createTile(c, done){ const img=document.createElement('img');
+    p.getZxy(c.z,c.x,c.y).then(t=>{ if(t){ img.src=URL.createObjectURL(new Blob([t.data],{type:'image/png'})); img.onload=()=>done(null,img);} else done(null,img); }).catch(e=>done(e,img)); return img; } });
+  new Layer({minZoom:12,maxZoom:15}).addTo(map);
+  L.circleMarker([40.7812,-73.9665],{radius:8,color:'#2dd4bf'}).addTo(map);
+  map.whenReady(()=>setTimeout(()=>{document.getElementById('status').textContent='tiles:'+document.querySelectorAll('.leaflet-tile-loaded').length;},800));
+})();
+</script></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC Trip App spike</title><link rel="manifest" href="manifest.json"></head>
+<body><h1 id="msg">NYC Trip App: offline spike</h1><p id="data">loading...</p>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+fetch('data.json').then(r=>r.json()).then(d=>{document.getElementById('data').textContent='data version '+d.version;});
+</script></body></html>

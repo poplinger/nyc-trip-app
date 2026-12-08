@@ -1,0 +1,35 @@
+{
+  "name": "nyc-trip-app",
+  "version": "1.0.0",
+  "description": "NYC trip PWA",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poplinger/nyc-trip-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/poplinger/nyc-trip-app/issues"
+  },
+  "homepage": "https://github.com/poplinger/nyc-trip-app#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "leaflet": "^1.9.4",
+    "lighthouse": "^13.7.0",
+    "pmtiles": "^4.5.0",
+    "protomaps-leaflet": "^5.1.0"
+  },
+  "private": true
+}
