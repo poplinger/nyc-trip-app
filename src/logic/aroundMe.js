@@ -43,3 +43,23 @@ export function aroundMe(data, ctx) {
   }
   return { items, closedNearby, fallback, needLocation: false };
 }
+
+/**
+ * Everything worth a pin on the home map, with or without a position:
+ * open (or unknown-hours) restrooms (full privacy only by default) and food, plus tonight's jazz venues.
+ */
+export function mapItems(data, { pos = null, nowMs, fullOnly = true }) {
+  const out = [];
+  const add = (kind, place) => {
+    const info = arrivalInfo(place, pos, nowMs);
+    if (info.group === 'closed') return;
+    out.push({ kind, place, walk: info.walk, status: info.status });
+  };
+  for (const r of data.restrooms || []) if (!fullOnly || r.privacy === 'full') add('restroom', r);
+  for (const f of data.food || []) add('food', f);
+  const venuesById = Object.fromEntries((data.venues || []).map((v) => [v.id, v]));
+  for (const { venue, show } of tonightVenues(data.shows || [], venuesById, nowMs)) {
+    out.push({ kind: 'jazz', place: venue, show, startMs: showTimes(show).startMs, walk: pos ? walkMin(pos, venue) : null });
+  }
+  return out;
+}

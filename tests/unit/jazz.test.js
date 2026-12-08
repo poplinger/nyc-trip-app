@@ -52,3 +52,9 @@ test('links are https only', () => {
   const r = jazzTonight([S('s-1', '2026-12-15T22:00', 'v-1', { youtube: 'http://bad', instagram: 'https://instagram.com/x' })], V, { pos: UWS, nowMs: at('2026-12-15T21:00') });
   assert.equal(r.extras[0].links.youtube, null); assert.equal(r.extras[0].links.instagram, 'https://instagram.com/x');
 });
+
+test('priority sorts before start time, in picks and extras', () => {
+  const r = jazzTonight(shows, V, { pos: UWS, nowMs: at('2026-12-15T21:00'), picks: { 's-1': 'yes', 's-2': 'yes' }, priority: { 's-1': 1, 's-4': 1 } });
+  assert.deepEqual(r.picks.map((c) => c.show.id), ['s-1', 's-2']); // s-1 (22:00, must see) before s-2 (21:00, no priority)
+  assert.equal(r.extras[0].show.id, 's-4'); assert.equal(r.extras[0].priority, 1);
+});

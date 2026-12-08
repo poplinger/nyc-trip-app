@@ -39,14 +39,14 @@ test('export: drops private columns, builds picks link, refuses bad rows', () =>
     restrooms: [['id', 'name', 'area', 'lat', 'lng', 'privacy', 'roomy', 'access', 'hours', 'overrides', 'notes', 'source', 'confidence', 'lastChecked', 'private_notes'],
       ['r-001', 'A', 'UWS', '40.778', '-73.981', 'full', 'yes', 'ask', 'daily 00:00-24:00', '', '', 'https://x.com', 'high', '2026-12-08', 'secret']],
     venues: [['id', 'name', 'lat', 'lng', 'seating', 'roomySeats', 'standingRisk', 'restroomPrivacy', 'url'], ['v-001', 'Club', '40.759', '-73.989', 'seated', 'yes', 'low', 'full', 'https://x.com']],
-    shows: [['id', 'start', 'end', 'artist', 'venueId', 'priceRange', 'youtube', 'instagram', 'tickets', 'leaning', 'private_notes'],
-      ['s-001', '2026-12-15T21:00', '', 'Band', 'v-001', '', '', '', '', 'yes', ''], ['s-002', '2026-12-15T23:00', '', 'Trio', 'v-001', '', '', '', '', 'maybe', '']],
+    shows: [['id', 'start', 'end', 'artist', 'venueId', 'priceRange', 'youtube', 'instagram', 'tickets', 'leaning', 'priority', 'private_notes'],
+      ['s-001', '2026-12-15T21:00', '', 'Band', 'v-001', '', '', '', '', 'yes', '1', ''], ['s-002', '2026-12-15T23:00', '', 'Trio', 'v-001', '', '', '', '', 'maybe', '', '']],
     food: [['id', 'name', 'cuisine', 'lat', 'lng', 'price', 'seating', 'lineRisk', 'restroomPrivacy', 'hours', 'overrides', 'why', 'source', 'confidence']],
   };
   const r = sheetToData(sheet, 't-1');
   assert.deepEqual(r.errors, []);
   assert.equal(JSON.stringify(r.data).includes('secret'), false); assert.equal(JSON.stringify(r.data).includes('leaning'), false);
-  assert.equal(r.picksFragment, '#picks=yes:s-001;maybe:s-002');
+  assert.equal(r.picksFragment, '#picks=yes:s-001;maybe:s-002;p1:s-001'); assert.equal(JSON.stringify(r.data).includes('priority'), false);
   sheet.restrooms[1][8] = 'fri 18:00-24:00; sat 00:00-02:00';
   assert.ok(sheetToData(sheet, 't-1').errors.some((e) => e.field === 'hours'));
 });

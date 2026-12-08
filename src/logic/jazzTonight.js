@@ -29,12 +29,12 @@ export function isTonight(show, nowMs) {
   return isActiveShow(show, nowMs) || isUpcomingTonight(show, nowMs);
 }
 
-function card(show, venue, pos, nowMs) {
+function card(show, venue, pos, nowMs, priority) {
   const { startMs } = showTimes(show);
   const active = startMs <= nowMs;
   const minsToStart = Math.round((startMs - nowMs) / MIN);
   return {
-    show, venue, startMs,
+    show, venue, startMs, priority: priority ?? null,
     status: active ? 'in_progress' : minsToStart <= 60 ? 'soon' : 'later',
     minsToStart: active ? 0 : minsToStart,
     startedAgo: active ? Math.round((nowMs - startMs) / MIN) : 0,
@@ -54,9 +54,10 @@ function card(show, venue, pos, nowMs) {
  * picks/maybes: the user's picks (stored on the phone). extras: up to 3 other shows within 30 min by transit.
  */
 export function jazzTonight(shows, venuesById, ctx) {
-  const { pos, nowMs, picks = {} } = ctx;
-  const tonight = shows.filter((s) => isTonight(s, nowMs)).map((s) => card(s, venuesById[s.venueId], pos, nowMs));
-  const byStart = (a, b) => a.startMs - b.startMs || a.show.artist.localeCompare(b.show.artist);
+  const { pos, nowMs, picks = {}, priority = {} } = ctx;
+  const tonight = shows.filter((s) => isTonight(s, nowMs)).map((s) => card(s, venuesById[s.venueId], pos, nowMs, priority[s.id]));
+  // Higher priority first (1 = must see; none counts last), then start time.
+  const byStart = (a, b) => (a.priority ?? 9) - (b.priority ?? 9) || a.startMs - b.startMs || a.show.artist.localeCompare(b.show.artist);
   const yes = tonight.filter((c) => picks[c.show.id] === 'yes').sort(byStart);
   const maybe = tonight.filter((c) => picks[c.show.id] === 'maybe').sort(byStart);
   let others = tonight.filter((c) => !picks[c.show.id]);

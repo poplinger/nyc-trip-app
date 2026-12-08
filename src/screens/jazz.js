@@ -4,6 +4,7 @@ import { jazzTonight } from '../logic/jazzTonight.js';
 import { fmtTime } from '../logic/format.js';
 import { nyParts } from '../logic/nytime.js';
 import { goAction } from '../logic/links.js';
+import { PRIORITY_LABEL } from '../logic/picks.js';
 function showCard(c, state, actions) {
   const when = c.status === 'in_progress' ? `started ${c.startedAgo} min ago` : c.status === 'soon' ? `starts in ${c.minsToStart} min` : '';
   const travel = c.walk == null ? 'distance unknown' : c.walk < 15 ? `${c.walk} min walk` : `about ${c.transit} min by subway`;
@@ -13,7 +14,8 @@ function showCard(c, state, actions) {
   const go = goAction('venue', c.venue, c.walk, { online: state.online, offlineMapReady: state.offlineMap === 'ready' });
   const pick = state.picks[c.show.id];
   return h('article', { class: `show${c.status === 'in_progress' ? ' dim' : ''}` },
-    h('div', {}, h('span', { class: 'time', text: fmtTime(nyParts(c.startMs).minutes) }), when ? h('span', { class: 'when', text: when }) : null),
+    h('div', {}, h('span', { class: 'time', text: fmtTime(nyParts(c.startMs).minutes) }), when ? h('span', { class: 'when', text: when }) : null,
+      c.priority ? h('span', { class: `prio p${c.priority}`, text: PRIORITY_LABEL[c.priority] }) : null),
     h('div', { class: 'artist', text: c.show.artist }),
     h('div', { class: 'venue', text: `${c.venue ? c.venue.name : 'Venue'}, ${travel}${c.show.priceRange ? ', ' + c.show.priceRange : ''}` }),
     tagList(c.tags),
@@ -28,7 +30,7 @@ export function renderJazz(state, root, actions) {
   if (!state.data) body = [h('p', { class: 'loading', text: 'Loading shows' })];
   else {
     const venues = Object.fromEntries(state.data.venues.map((v) => [v.id, v]));
-    const j = jazzTonight(state.data.shows, venues, { pos: state.pos, nowMs: state.now, picks: state.picks });
+    const j = jazzTonight(state.data.shows, venues, { pos: state.pos, nowMs: state.now, picks: state.picks, priority: state.priority });
     body = [];
     const section = (title, cards) => cards.length ? [h('h2', { class: 'section-title', text: title }), ...cards.map((c) => showCard(c, state, actions))] : [];
     body.push(...section('Your picks', j.picks), ...section('Maybe', j.maybes), ...section(j.extrasDistanceUnknown ? 'Also tonight (distance unknown)' : 'Also tonight, nearby', j.extras));

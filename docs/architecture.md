@@ -1,6 +1,6 @@
 # NYC Trip App: Detailed Architecture Design
 
-Version 2.3, December 8, 2026. Includes the fixes from all four review rounds (see the Architecture Review Log). Covers tasks AR1 to AR8 of the App Build Task List. Version 1.0 was the overview.
+Version 2.4, December 8, 2026. Includes the fixes from all four review rounds and the design feedback of December 8 (home is the map, Around me map and list, show priorities) (see the Architecture Review Log). Covers tasks AR1 to AR8 of the App Build Task List. Version 1.0 was the overview.
 
 ## 0. Context and requirements
 
@@ -14,7 +14,7 @@ A personal offline-ready Progressive Web App (PWA) for one user on an Android ph
 | R2 | Restroom tags: privacy, roomy, access (public, customers, ask), open status. |
 | R3 | Open status for every place: open, closing soon, closed, unknown. Correct in New York time. |
 | R4 | The user can rate a place 1 to 5 and add a short note; ratings feed into restroom sorting. |
-| R5 | Jazz Tonight: tonight's shows in the order your picks (yes), maybe, then up to 3 others near the user. Picks are stored on the phone, not in the public data. |
+| R5 | Jazz Tonight: tonight's shows in the order your picks (yes), maybe, then up to 3 others near the user. Picks are stored on the phone, not in the public data. Each show can have a priority (1 must see, 2 want to see, 3 nice to have) that sorts it first; priorities travel with the picks. |
 | R6 | Each show has YouTube, Instagram and ticket buttons when links exist. |
 | R7 | Around Me: restrooms, food and jazz within a 10-minute walk, one map and one list, with category toggles. |
 | R8 | A Go button on every place opens Google Maps directions (walking or transit). |
@@ -32,7 +32,7 @@ A personal offline-ready Progressive Web App (PWA) for one user on an Android ph
 | ID | Requirement |
 |---|---|
 | N1 | Home screen usable in under 2 seconds on 4G, under 1 second from the home-screen icon. |
-| N2 | Home screen download under 150 KB; whole app under 600 KB including the map libraries, which load only when a map opens. The offline map file is separate. |
+| N2 | App code under 150 KB; whole app under 600 KB including the map libraries (about 340 KB), which the home map needs. The offline map file is separate. |
 | N3 | WCAG 2.1 AA contrast and labels; touch targets at least 48 px. |
 | N4 | Lists recompute in under 50 ms with up to 500 places on a mid-range Android phone. |
 | N5 | Everything except the map works without GPS (manual location). |
@@ -131,7 +131,7 @@ All take plain data and return plain data. Positions are `{lat, lng}`; times are
 
 **ratings.js**: `get(id)`, `set(id, {stars, note})`, `all()`, `exportJson()`. Stored in `localStorage` key `ratings.v1`. A storage error shows a message and keeps the rating in memory for the session.
 
-**picks.js**: the user's jazz picks (yes, maybe) live on the phone in `localStorage` key `picks.v1`, not in the public data. Claude sends the user a private link ending in `#picks=yes:s-003,s-007;maybe:s-010`; opening it saves the picks and removes the fragment from the address bar. The part after `#` is never sent to any server or stored in the repository. The user can also mark picks in the app. app.js reads the #picks= part before the router starts, saves the picks, then replaces the address with #/jazz, so the router never sees it. Saving picks fires PICKS_SAVED. Unknown show ids and malformed parts are ignored without errors, and a short banner says "Picks loaded: 5" (or "No valid picks in this link").
+**picks.js**: the user's jazz picks (yes, maybe) live on the phone in `localStorage` key `picks.v1`, not in the public data. Claude sends the user a private link ending in `#picks=yes:s-003,s-007;maybe:s-010;p1:s-003;p2:s-010`; opening it saves the picks and removes the fragment from the address bar. The part after `#` is never sent to any server or stored in the repository. The user can also mark picks in the app. app.js reads the #picks= part before the router starts, saves the picks, then replaces the address with #/jazz, so the router never sees it. Saving picks fires PICKS_SAVED. Unknown show ids and malformed parts are ignored without errors, and a short banner says "Picks loaded: 5" (or "No valid picks in this link").
 
 **offlineMap.js**: `status() -> "none" | "downloading" | "ready" | "error"`, `download(onProgress)`, `getSource() -> PMTiles`. Section 6.3.
 
@@ -145,7 +145,7 @@ Each screen exports `render(viewModel, root, actions)` and redraws its root elem
 
 ### 2.6 Map
 
-`src/map/map.js`: `createMap(el, {source})`, `setPins(items)`, `setUser(pos)`, `fit(items)`. Loaded only when a map view opens, so the home screen stays fast. Pins use one color and one icon per category, so color is never the only signal (N3). When the offline map is not ready, the map view shows a plain dark background with pins and the user dot, plus a "Download offline map" button; lists still work.
+`src/map/map.js`: `createMap(el, {source})`, `setPins(items)`, `setUser(pos)`, `fit(items)`. The map libraries load when the first map is shown (the home screen is the map). One map element is reused across screens so pan and zoom are kept; its container is always position: relative so the map stays inside it. Pins use one color and one icon per category, so color is never the only signal (N3). When the offline map is not ready, the map view shows a plain dark background with pins and the user dot, plus a "Download offline map" button; lists still work.
 
 ### 2.7 Repository layout
 
@@ -266,7 +266,7 @@ If the full-privacy list is empty within 20 minutes' walk, the screen offers "Sh
 
 - `tonightWindow(nowMs)`: from `now - 30 min` to the next 4:00 AM in New York (today's 4:00 AM if now is before 4:00 AM, otherwise tomorrow's).
 - Keep shows whose `start` falls inside the window, plus shows already in progress: a show stays listed until 60 minutes after its start (or until its optional `end` minus 30 minutes, if earlier), shown dimmed with "started N min ago". This is one shared rule, isActiveShow(show, nowMs), used by both Jazz Tonight and Around Me, so the two screens never disagree.
-- Sections: `picks` (user picks marked yes) and `maybes` (marked maybe), each sorted by start time; `extras` (all other shows) with `transitMin <= 30` from the user, sorted by start time, at most 3.
+- Sections: `picks` (user picks marked yes) and `maybes` (marked maybe), each sorted by priority (1 first, none last), then start time; `extras` (all other shows) with `transitMin <= 30` from the user, sorted by priority, then start time, at most 3.
 - Each card gets walk and transit estimates, the venue's comfort tags, and link buttons for each valid link. With no position, extras are not distance-filtered: the first 3 by start time are shown, labelled "distance unknown".
 - A show starting within 60 minutes is labelled "starts in N min".
 
@@ -329,7 +329,7 @@ PICKS_SAVED (picks link or a tap in the app) updates picks. Every state change r
 
 ### 5.3 Routes
 
-`#/` home, `#/restrooms`, `#/restrooms/map`, `#/jazz`, `#/around`, `#/place/{kind}/{id}`, `#/settings`, `#/debug`. Routing uses the URL hash, so Android's back button and reloads work without extra code. Every screen except home has a back button that goes to the previous screen, or home if there is none.
+`#/` home, `#/restrooms`, `#/restrooms/map`, `#/jazz`, `#/around`, `#/place/{kind}/{id}`, `#/settings`, `#/debug. Home is the map, with the three large buttons (Restroom, Jazz tonight, Around me) over it and its pins showing open places and tonight's venues. Around me shows map and list together with a Map / Both / List switch that is remembered. #/place/{kind}/{id}/map shows the app's map at one place (offline Go). Routing uses the URL hash, so Android's back button and reloads work without extra code. Every screen except home has a back button that goes to the previous screen, or home if there is none.
 
 ## 6. AR5: Offline and updates
 

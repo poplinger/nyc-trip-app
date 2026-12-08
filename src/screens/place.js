@@ -5,10 +5,18 @@ import { walkMin } from '../logic/geo.js';
 import { openStatus } from '../logic/nytime.js';
 import { goAction } from '../logic/links.js';
 import { statusText } from './restrooms.js';
+import { mapHost } from '../map/map.js';
+import { toPins } from './mapItems.js';
 const TABLE = { restroom: 'restrooms', food: 'food', venue: 'venues' };
-export function renderPlace(state, root, actions, { kind, id }) {
+export function renderPlace(state, root, actions, { kind, id, map }) {
   const place = state.data && (state.data[TABLE[kind]] || []).find((p) => p.id === id);
   if (!place) { root.replaceChildren(topbar(state, actions, { back: true }), h('main', {}, emptyState('Place not found', 'It may have been removed in a data update.'))); return; }
+  if (map) { // offline "Go": the app's own map centered on the destination, with the user's position
+    const host = mapHost(); host.setMode('full-map');
+    host.show(toPins([{ kind: kind === 'venue' ? 'jazz' : kind, place, status: { state: 'unknown' }, show: { artist: '' }, startMs: 0, walk: null }]).map((p) => ({ ...p, meta: 'Destination', href: `#/place/${kind}/${id}` })), { pos: state.pos, focus: place });
+    root.replaceChildren(topbar(state, actions, { title: place.name, back: true }), host.el, h('p', { class: 'map-note', text: 'Offline: walking directions need signal. Google Maps opens when you are back online.' }));
+    return;
+  }
   const walk = state.pos ? walkMin(state.pos, place) : null;
   const status = 'hours' in place ? openStatus(place.hours, place.overrides, state.now) : null;
   const go = goAction(kind, place, walk, { online: state.online, offlineMapReady: state.offlineMap === 'ready' });

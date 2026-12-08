@@ -62,7 +62,7 @@
     "version": "1.63.0",
     "workers": 1,
     "webServer": {
-      "command": "python3 -m http.server 8080",
+      "command": "npx http-server -p 8080 -c-1 -s",
       "port": 8080,
       "reuseExistingServer": true
     }
@@ -90,12 +90,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2228,
+                  "duration": 2261,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T18:00:45.915Z",
+                  "startTime": "2026-12-08T21:55:30.735Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -132,12 +132,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 353,
+                  "duration": 429,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T18:00:48.349Z",
+                  "startTime": "2026-12-08T21:55:33.204Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -174,7 +174,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6465,
+                  "duration": 6231,
                   "errors": [],
                   "stdout": [
                     {
@@ -183,7 +183,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T18:00:48.736Z",
+                  "startTime": "2026-12-08T21:55:33.672Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -201,8 +201,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T18:00:45.514Z",
-    "duration": 9794.014,
+    "startTime": "2026-12-08T21:55:30.291Z",
+    "duration": 9727.863000000001,
     "expected": 3,
     "skipped": 0,
     "unexpected": 0,

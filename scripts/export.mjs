@@ -9,11 +9,12 @@ import { validateData, SCHEMA } from '../src/logic/validate.js';
 import { buildPicksFragment } from '../src/logic/picks.js';
 
 const NUMERIC = new Set(['lat', 'lng', 'price']);
-const DROP = new Set(['private_notes', 'leaning']);
+const DROP = new Set(['private_notes', 'leaning', 'priority']);
 
 export function sheetToData(sheet, dataVersion, now = new Date()) {
   const problems = [];
   const picks = {};
+  const priority = {};
   const out = { schemaVersion: 1, dataVersion, generatedAt: now.toISOString() };
   for (const table of Object.keys(SCHEMA)) {
     const [header = [], ...rows] = sheet[table] || [];
@@ -24,7 +25,9 @@ export function sheetToData(sheet, dataVersion, now = new Date()) {
       const rec = {};
       keys.forEach((k, j) => {
         const raw = cells[j] === undefined || cells[j] === null ? '' : String(cells[j]).trim();
-        if (k === 'leaning' && table === 'shows' && (raw === 'yes' || raw === 'maybe')) picks[String(cells[keys.indexOf('id')]).trim()] = raw;
+        const showId = table === 'shows' ? String(cells[keys.indexOf('id')] ?? '').trim() : '';
+        if (k === 'leaning' && showId && (raw === 'yes' || raw === 'maybe')) picks[showId] = raw;
+        if (k === 'priority' && showId && ['1', '2', '3'].includes(raw)) priority[showId] = Number(raw);
         if (!k || DROP.has(k) || raw === '') return;
         try {
           if (k === 'hours') rec.hours = parseHoursText(raw);
@@ -40,7 +43,7 @@ export function sheetToData(sheet, dataVersion, now = new Date()) {
     });
   }
   const v = validateData(out);
-  return { data: out, errors: [...problems, ...v.errors], picksFragment: buildPicksFragment(picks), picksCount: Object.keys(picks).length };
+  return { data: out, errors: [...problems, ...v.errors], picksFragment: buildPicksFragment(picks, priority), picksCount: new Set([...Object.keys(picks), ...Object.keys(priority)]).size };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

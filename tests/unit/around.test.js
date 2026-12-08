@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aroundMe } from '../../src/logic/aroundMe.js';
+import { aroundMe, mapItems } from '../../src/logic/aroundMe.js';
 import { at, UWS, daily } from './helpers.js';
 const near = (m) => ({ lat: UWS.lat + m / 111195, lng: UWS.lng });
 const rr = (id, m, extra) => ({ id, name: id, ...near(m), privacy: 'full', roomy: 'yes', access: 'public', hours: daily('00:00-24:00'), ...extra });
@@ -29,3 +29,10 @@ test('fallback: 3 nearest per category when nothing in range', () => {
   assert.ok(r.fallback.filter((i) => i.kind === 'food').length <= 3);
 });
 test('no position asks for location', () => assert.equal(aroundMe(data, { pos: null, nowMs: 0 }).needLocation, true));
+
+test('map items: open places and tonight venues, with or without position', () => {
+  const items = mapItems(data, { pos: null, nowMs: at('2026-12-15T20:00') });
+  const ids = items.map((i) => i.place.id).sort();
+  assert.deepEqual(ids, ['f-1', 'f-2', 'f-3', 'r-1', 'v-1']); // r-2 partial, r-3 closed; f-3 still open now
+  assert.equal(items.find((i) => i.kind === 'jazz').walk, null);
+});

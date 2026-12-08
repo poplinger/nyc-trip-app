@@ -29,6 +29,7 @@
     "@playwright/test": "^1.63.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "http-server": "^14.1.1",
     "leaflet": "^1.9.4",
     "lighthouse": "^13.7.0",
     "pmtiles": "^3.2.1",

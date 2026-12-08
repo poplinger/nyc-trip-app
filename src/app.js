@@ -12,6 +12,7 @@ import { renderAround } from './screens/around.js';
 import { renderPlace } from './screens/place.js';
 import { picker } from './screens/picker.js';
 import { h } from './ui/dom.js';
+import { offlineMapStatus, downloadOfflineMap } from './map/map.js';
 
 // Picks link is read before routing starts, then the address becomes #/jazz.
 let pendingPicks = null;
@@ -19,14 +20,14 @@ if (isPicksFragment(location.hash)) { pendingPicks = location.hash; history.repl
 
 const store = createStore({
   now: now(), pos: initialPosition(), locStatus: 'unknown', online: navigator.onLine,
-  data: null, dataStatus: 'loading', ratings: load('ratings.v1', {}), picks: load('picks.v1', {}),
-  filters: load('filters.v1', { restroomsFullOnly: true, aroundCats: { restroom: true, food: true, jazz: true } }),
+  data: null, dataStatus: 'loading', ratings: load('ratings.v1', {}), picks: load('picks.v1', {}), priority: load('priority.v1', {}), mapProgress: 0,
+  filters: { restroomsFullOnly: true, aroundCats: { restroom: true, food: true, jazz: true }, aroundView: 'both', ...load('filters.v1', {}) },
   route: parseRoute(), offlineMap: 'none', pickerOpen: false, banner: null,
 });
 
 function parseRoute() {
   const parts = (location.hash || '#/').slice(2).split('/').filter(Boolean);
-  if (parts[0] === 'place') return { name: 'place', params: { kind: parts[1], id: parts[2] } };
+  if (parts[0] === 'place') return { name: 'place', params: { kind: parts[1], id: parts[2], map: parts[3] === 'map' } };
   return { name: parts[0] || 'home', params: {} };
 }
 
@@ -37,6 +38,11 @@ const actions = {
   useGps: () => { store.set({ pickerOpen: false, locStatus: 'asking' }); locate(); },
   setFilter: (patch) => { const filters = { ...store.get().filters, ...patch }; save('filters.v1', filters); store.set({ filters }); },
   setPick: (id, level) => { const picks = { ...store.get().picks }; if (level) picks[id] = level; else delete picks[id]; save('picks.v1', picks); store.set({ picks }); },
+  downloadMap: async () => {
+    store.set({ offlineMap: 'downloading', mapProgress: 0 });
+    try { await downloadOfflineMap((f) => store.set({ mapProgress: f })); store.set({ offlineMap: 'ready', banner: 'Offline map saved' }); }
+    catch { store.set({ offlineMap: 'error' }); }
+  },
   rate: (id, r) => { const ratings = { ...store.get().ratings, [id]: { ...r, ts: Date.now() } }; if (!save('ratings.v1', ratings)) store.set({ banner: 'Could not save on this phone; kept for this session.' }); store.set({ ratings }); },
 };
 
@@ -64,7 +70,7 @@ function render() {
 }
 let lastKey = '';
 store.subscribe((s) => {
-  const key = JSON.stringify([s.route, s.now, s.pos, s.data && s.data.dataVersion, s.dataStatus, s.ratings, s.picks, s.filters, s.online, s.offlineMap, s.pickerOpen, s.banner]);
+  const key = JSON.stringify([s.route, s.now, s.pos, s.data && s.data.dataVersion, s.dataStatus, s.ratings, s.picks, s.filters, s.online, s.offlineMap, Math.round(s.mapProgress * 20), s.pickerOpen, s.banner, s.priority]);
   if (key !== lastKey) { lastKey = key; render(); }
 });
 
@@ -85,9 +91,13 @@ loadData().then(({ data, status }) => {
   if (data && pendingPicks) {
     const known = new Set(data.shows.map((x) => x.id));
     const r = parsePicksFragment(pendingPicks, known);
-    if (r.count) { const picks = { ...store.get().picks, ...r.picks }; save('picks.v1', picks); patch.picks = picks; }
+    if (r.count) {
+      const picks = { ...store.get().picks, ...r.picks }; save('picks.v1', picks); patch.picks = picks;
+      const priority = { ...store.get().priority, ...r.priority }; save('priority.v1', priority); patch.priority = priority;
+    }
     patch.banner = r.count ? `Picks loaded: ${r.count}` : 'No valid picks in this link';
   }
   store.set(patch);
 });
+offlineMapStatus().then((offlineMap) => store.set({ offlineMap }));
 render();

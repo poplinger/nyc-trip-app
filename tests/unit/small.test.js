@@ -34,7 +34,10 @@ test('fmtAge: today, yesterday, 3 days, future clock, invalid', () => {
 test('fmtTime', () => { assert.equal(fmtTime(21 * 60 + 30), '9:30 PM'); assert.equal(fmtTime(0), '12 AM'); assert.equal(fmtTime(12 * 60), '12 PM'); });
 test('picks: valid, unknown ids, malformed parts', () => {
   const known = new Set(['s-003', 's-007', 's-010']);
-  assert.deepEqual(parsePicksFragment('#picks=yes:s-003,s-007;maybe:s-010', known), { picks: { 's-003': 'yes', 's-007': 'yes', 's-010': 'maybe' }, count: 3, ignored: 0 });
+  assert.deepEqual(parsePicksFragment('#picks=yes:s-003,s-007;maybe:s-010', known), { picks: { 's-003': 'yes', 's-007': 'yes', 's-010': 'maybe' }, priority: {}, count: 3, ignored: 0 });
+  const p = parsePicksFragment('#picks=yes:s-003;p1:s-003,s-010;p2:s-010,s-007;p9:s-007', known);
+  assert.deepEqual(p.priority, { 's-003': 1, 's-010': 1, 's-007': 2 }); assert.equal(p.count, 3); assert.equal(p.ignored, 1);
+  assert.equal(buildPicksFragment({ 's-003': 'yes' }, { 's-003': 1, 's-010': 3 }), '#picks=yes:s-003;p1:s-003;p3:s-010');
   const r = parsePicksFragment('#picks=yes:s-003,s-999,<b>;maybe;junk:s-007', known);
   assert.deepEqual(r.picks, { 's-003': 'yes' }); assert.equal(r.ignored, 4);
   assert.equal(parsePicksFragment('#/jazz').count, 0); assert.equal(isPicksFragment('#/jazz'), false);
