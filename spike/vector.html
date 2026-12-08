@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vector map spike</title><link rel="stylesheet" href="vendor/leaflet.css">
+<style>html,body,#map{height:100%;margin:0;background:#000}</style></head>
+<body><div id="map"></div><p id="status">loading</p><p id="mem"></p>
+<script src="vendor/leaflet.js"></script><script src="vendor/pmtiles-3.2.1.js"></script><script src="vendor/protomaps-leaflet.js"></script>
+<script>
+navigator.serviceWorker.register('sw-vector.js');
+const heap=()=>performance.memory?performance.memory.usedJSHeapSize:0;
+(async () => {
+  const cache = await caches.open('map-vec-v1');
+  let r = await cache.match('test-vector.pmtiles');
+  if (!r) { const net = await fetch('test-vector.pmtiles'); await cache.put('test-vector.pmtiles', net.clone()); r = net; }
+  const blob = await r.blob();
+  const p = new pmtiles.PMTiles(new pmtiles.FileSource(new File([blob], 'm.pmtiles')));
+  const map = L.map('map').setView([40.78, -73.975], 13);
+  const layer = protomapsL.leafletLayer({ url: p, flavor: 'dark', lang: 'en' });
+  layer.addTo(map);
+  setTimeout(()=>{ const c=[...document.querySelectorAll('.leaflet-tile-container canvas')];
+    let painted=0; for(const cv of c){ const d=cv.getContext('2d').getImageData(cv.width/2|0,cv.height/2|0,1,1).data; if(d[3]>0) painted++; }
+    document.getElementById('status').textContent='canvases:'+c.length+' painted:'+painted; }, 2500);
+  // memory probe: a 40 MB file from the Cache API, read as a Blob, then one 64 KB slice
+  const big = new Uint8Array(40*1024*1024); const h0=heap();
+  await cache.put('big.bin', new Response(big)); const h1=heap();
+  const bb = await (await cache.match('big.bin')).blob(); const s = await bb.slice(1000, 66536).arrayBuffer(); const h2=heap();
+  document.getElementById('mem').textContent = JSON.stringify({blobSizeMB:bb.size/1048576, heapDeltaAfterBlobAndSliceMB:+((h2-h1)/1048576).toFixed(2), sliceKB:s.byteLength/1024});
+})();
+</script></body></html>

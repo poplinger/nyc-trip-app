@@ -23,29 +23,34 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: test-proof, path: docs/proof }
-  build-map:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - id: cache
-        uses: actions/cache@v4
-        with: { path: map/manhattan.pmtiles, key: manhattan-pmtiles-v1 }
-      - if: steps.cache.outputs.cache-hit != 'true'
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: bash scripts/build-map.sh
-      - uses: actions/upload-artifact@v4
-        with: { name: map, path: map/manhattan.pmtiles }
   deploy:
-    needs: [test, build-map]
+    needs: [test]
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: map, path: map }
+      - name: Get the pinned offline map from the map-v1 release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: mkdir -p map && (gh release download map-v1 -p manhattan.pmtiles -D map || echo "map-v1 release not found yet; deploying without the offline map")
       - run: bash scripts/assemble-site.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - id: d
         uses: actions/deploy-pages@v4
+  live-check:
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sleep 30
+      - name: Offline tests against the live site
+        env: { BASE_URL: 'https://poplinger.github.io/nyc-trip-app/' }
+        run: npx playwright test tests/e2e/offline-spike.spec.js tests/e2e/map-spike.spec.js tests/e2e/vector-spike.spec.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: live-proof, path: docs/proof }

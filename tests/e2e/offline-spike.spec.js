@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 test('spike works offline after first visit', async ({ page, context }) => {
-  await page.goto('/spike/index.html');
+  await page.goto('spike/index.html');
   await expect(page.locator('#data')).toHaveText('data version spike-1');
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload(); // now controlled by the service worker

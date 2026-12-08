@@ -1,0 +1,19 @@
+name: Build offline map (manual)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-map.yml', 'scripts/build-map.sh']
+permissions:
+  contents: write
+jobs:
+  build-map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash scripts/build-map.sh
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view map-v1 >/dev/null 2>&1 || gh release create map-v1 --title "Offline map v1" --notes "Manhattan extract of the Protomaps OpenStreetMap build. Map data (c) OpenStreetMap contributors."
+          gh release upload map-v1 map/manhattan.pmtiles --clobber

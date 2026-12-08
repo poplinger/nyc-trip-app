@@ -90,12 +90,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2648,
+                  "duration": 2172,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T16:45:32.625Z",
+                  "startTime": "2026-12-08T17:23:24.202Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -132,12 +132,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 370,
+                  "duration": 297,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T16:45:35.444Z",
+                  "startTime": "2026-12-08T17:23:26.588Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -151,13 +151,59 @@
           "column": 1
         }
       ]
+    },
+    {
+      "title": "vector-spike.spec.js",
+      "file": "vector-spike.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "vector offline map renders with protomaps-leaflet + pmtiles 3.2.1 FileSource, offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6574,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "MEMORY PROBE {\"blobSizeMB\":40,\"heapDeltaAfterBlobAndSliceMB\":0,\"sliceKB\":64}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T17:23:26.911Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ebca350f629ce2958986-5d2813505a86fe9d4a90",
+          "file": "vector-spike.spec.js",
+          "line": 2,
+          "column": 1
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T16:45:32.218Z",
-    "duration": 3702.7239999999997,
-    "expected": 2,
+    "startTime": "2026-12-08T17:23:23.748Z",
+    "duration": 9856.705,
+    "expected": 3,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
