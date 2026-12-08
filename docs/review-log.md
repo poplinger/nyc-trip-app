@@ -42,3 +42,21 @@ The user ran the review package in another AI model. Claude checked each finding
 | R2-Q4 | Suggestion | Wi-Fi login pages, gloves and edge back-swipes, Battery Saver. | Fixed: added to failure modes; buttons kept 24 px from edges; scroll position restored per route; manual location one tap away. |
 
 Round 2 summary: 12 findings. 10 fixed, 1 partly accepted, 1 rejected with test evidence.
+
+## Round 3: second independent review of version 2.1 (December 8, 2026)
+
+The user ran version 2.1 through the other AI model again. Result: 9 findings plus 2 suggestions. 10 fixed, 1 partly accepted. The design is now version 2.2.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| R3-1 | Critical | A module service worker that imports JSON, or a path mismatch under /nyc-trip-app/, would silently break offline support. | Fixed: validate.js is plain JavaScript with the rules as code, no JSON import; a test registers the service worker under /nyc-trip-app/ (the live check after each deploy already runs on that path). |
+| R3-2 | Critical | The #picks= link collides with hash routing, and there was no event for saved picks. | Fixed: picks are read before the router starts, the address becomes #/jazz, and PICKS_SAVED updates the state. |
+| R3-3 | Major | Around Me had no rule for several sets at one venue or for sets in progress. | Fixed: tonightVenues gives one row per venue with its next set, or one started at most 30 minutes ago. |
+| R3-4 | Major | Hours written as 08:00-24:00 plus 00:00-02:00 behave differently on holidays from 08:00-02:00. | Fixed: the export accepts only the single overnight form, except for 24-hour days. |
+| R3-5 | Major | The design named pmtiles 4.x in one place and 3.2.1 in another. | Fixed: 3.2.1 everywhere; CI checks the vendor file hashes. |
+| R3-6 | Major | dataStatus still listed the removed "fallback" state, and the loading state was undefined. | Fixed: loading, ready, error; a loading placeholder is shown instead of "no data". |
+| R3-7 | Minor | Selector memoization ignored picks. | Fixed: picks version added to the key. |
+| R3-8 | Minor | Go would be blocked offline; suggested forcing walking mode offline. | Partly accepted: Go stays enabled offline. Not forcing walking, because Google Maps does not give walking or transit directions offline (Google's help page says so). Instead, offline Go opens the app's own offline map at the destination. |
+| R3-9 | Minor | Missing tests for fmtAge and multi-set venues. | Fixed: added, plus picks routing, hours export and vendor hash tests. |
+| R3-S1 | Suggestion | A stale position after a subway ride is not obvious. | Fixed: the top bar always shows location source and age. |
+| R3-S2 | Suggestion | The minute tick could redraw a screen while the user types a note. | Fixed: redraw only when the view model changed and never while a text field has focus. |

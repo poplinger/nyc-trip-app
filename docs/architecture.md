@@ -1,6 +1,6 @@
 # NYC Trip App: Detailed Architecture Design
 
-Version 2.1, December 8, 2026. Includes the fixes from both review rounds (see the Architecture Review Log). Covers tasks AR1 to AR8 of the App Build Task List. Version 1.0 was the overview.
+Version 2.2, December 8, 2026. Includes the fixes from all three review rounds (see the Architecture Review Log). Covers tasks AR1 to AR8 of the App Build Task List. Version 1.0 was the overview.
 
 ## 0. Context and requirements
 
@@ -62,7 +62,7 @@ GitHub Pages (HTTPS)  -->  Android Chrome (installed PWA)
                     Google Maps, YouTube, Instagram, ticket sites
 ```
 
-Tech stack: plain JavaScript ES modules (no framework, no bundler), Leaflet 1.9.4, pmtiles 4.x, protomaps-leaflet 5.x with the Protomaps dark flavor, Playwright for browser tests, Node's built-in test runner for unit tests, Lighthouse and axe for audits. All libraries are copied into `vendor/` and served from the same origin.
+Tech stack: plain JavaScript ES modules (no framework, no bundler), Leaflet 1.9.4, pmtiles 3.2.1 (the version bundled in protomaps-leaflet; CI checks the vendor file hashes), protomaps-leaflet 5.x with the Protomaps dark flavor, Playwright for browser tests, Node's built-in test runner for unit tests, Lighthouse and axe for audits. All libraries are copied into `vendor/` and served from the same origin.
 
 ## 2. AR1: Module design
 
@@ -125,19 +125,19 @@ All take plain data and return plain data. Positions are `{lat, lng}`; times are
 - The last good fix is saved in `localStorage` (`loc.last.v1`) and used at start-up, labelled "last known".
 - Manual mode: preset spots (Upper West Side, Lincoln Center, Midtown, Times Square, Greenwich Village, Harlem). Choosing one sets `source: "manual"` until the user taps "Use GPS".
 - Test override: `?lat=40.7781&lng=-73.9817`.
-- The manual spot picker is always one tap away in the top bar, so the user never waits for a GPS timeout.
+- The manual spot picker is always one tap away in the top bar, so the user never waits for a GPS timeout. The top bar always shows the location source and age, for example "GPS, now" or "Last known, 25 min ago", so a stale position after a subway ride is obvious.
 
 **dataLoader.js**: `load() -> {data, status}`. Reads `data/data.json` through the service worker. The service worker only ever caches a copy that passed `validateData` (section 6.1), so the cached copy is always the last good one. Status values: `ready`, `error`. A response that is not JSON (for example a Wi-Fi login page) is treated as offline, silently.
 
 **ratings.js**: `get(id)`, `set(id, {stars, note})`, `all()`, `exportJson()`. Stored in `localStorage` key `ratings.v1`. A storage error shows a message and keeps the rating in memory for the session.
 
-**picks.js**: the user's jazz picks (yes, maybe) live on the phone in `localStorage` key `picks.v1`, not in the public data. Claude sends the user a private link ending in `#picks=yes:s-003,s-007;maybe:s-010`; opening it saves the picks and removes the fragment from the address bar. The part after `#` is never sent to any server or stored in the repository. The user can also mark picks in the app.
+**picks.js**: the user's jazz picks (yes, maybe) live on the phone in `localStorage` key `picks.v1`, not in the public data. Claude sends the user a private link ending in `#picks=yes:s-003,s-007;maybe:s-010`; opening it saves the picks and removes the fragment from the address bar. The part after `#` is never sent to any server or stored in the repository. The user can also mark picks in the app. app.js reads the #picks= part before the router starts, saves the picks, then replaces the address with #/jazz, so the router never sees it. Saving picks fires PICKS_SAVED.
 
 **offlineMap.js**: `status() -> "none" | "downloading" | "ready" | "error"`, `download(onProgress)`, `getSource() -> PMTiles`. Section 6.3.
 
 ### 2.4 State and selectors
 
-`src/state/store.js`: a tiny store with `get()`, `set(patch)` and `subscribe(fn)`. `src/state/selectors.js` turns state into view models for each screen by calling the logic modules. Selectors are memoized on `(data version, position rounded to 10 m, minute, filters, ratings version)`.
+`src/state/store.js`: a tiny store with `get()`, `set(patch)` and `subscribe(fn)`. `src/state/selectors.js` turns state into view models for each screen by calling the logic modules. Selectors are memoized on `(data version, position rounded to 10 m, minute, filters, ratings version, picks version)`.
 
 ### 2.5 Screens and UI helpers
 
@@ -211,7 +211,7 @@ Derived values are never stored: open status, open late, walk time and tags are 
 
 ### 3.4 Sheet to JSON mapping
 
-One tab per record type; row 1 holds the field names. The hours column holds text like `mon-thu 11:00-23:00; fri-sat 11:00-02:00; sun closed` and the export script turns it into the `hours` object. A column `private_notes` may exist in the Sheet and is never exported. The export fails (and nothing is published) if any row breaks the schema; the validation report lists each bad row.
+One tab per record type; row 1 holds the field names. The hours column holds text like `mon-thu 11:00-23:00; fri-sat 11:00-02:00; sun closed` and the export script turns it into the `hours` object. A closing time after midnight must be written as one overnight range on the day it starts (for example fri 18:00-02:00). The export rejects a range starting at 00:00 on the day after a range ending at 24:00, unless that day is 00:00-24:00, because the two ways of writing it behave differently on holidays. A column `private_notes` may exist in the Sheet and is never exported. The export fails (and nothing is published) if any row breaks the schema; the validation report lists each bad row.
 
 ## 4. AR3: Algorithm specifications
 
@@ -274,7 +274,7 @@ Example: now Dec 15, 9:00 PM gives a window of 8:30 PM to Dec 16, 4:00 AM. Now D
 
 ### 4.5 Around Me
 
-- Collect restrooms (applying the same full-privacy filter as the Restroom screen), food and tonight's jazz venues, each with `walk`.
+- Collect restrooms (applying the same full-privacy filter as the Restroom screen), food and tonight's jazz venues, each with walk. Jazz venues come from tonightVenues(shows, venuesById, nowMs) in jazzTonight.js: one row per venue, even with several sets, showing its next set or a set that started at most 30 minutes ago.
 - Keep items with `walk <= radiusMin` (default 10) and a category toggled on; leave out places that are closed or would close before the user arrives; sort by walk. The list footer shows how many were left out, for example "4 closed nearby".
 - Fallback when nothing is in range: the 3 nearest of each enabled category, with the message "Nothing within 10 min. Nearest options:".
 
@@ -288,7 +288,7 @@ Unknown values are skipped, except privacy.
 
 ### 4.7 Go button
 
-`https://www.google.com/maps/dir/?api=1&destination=LAT,LNG&travelmode=MODE`, where `MODE = walking` if `walk < 15`, otherwise `transit`. The origin is left out, so Google Maps uses the phone's own location and the app never puts the user's position in a URL.
+`https://www.google.com/maps/dir/?api=1&destination=LAT,LNG&travelmode=MODE`, where `MODE = walking` if `walk < 15`, otherwise `transit`. The origin is left out, so Google Maps uses the phone's own location and the app never puts the user's position in a URL. The Go button stays enabled offline. Google Maps cannot give walking or transit directions offline, so when offline Go first opens the app's own offline map centered on the destination with the user's position, with the Google Maps link kept for when signal returns.
 
 ## 5. AR4: State and screen flow
 
@@ -301,7 +301,7 @@ Unknown values are skipped, except privacy.
   locStatus: "unknown" | "asking" | "ok" | "denied" | "unavailable",
   online: boolean,
   data: DataJson | null,
-  dataStatus: "loading" | "ready" | "fallback" | "error",
+  dataStatus: "loading" | "ready" | "error",
   ratings: {[id]: {stars, note, ts}},
   filters: {restroomsFullOnly: true, aroundCats: {restroom: true, food: true, jazz: true}},
   route: {name, params},
@@ -325,7 +325,7 @@ Unknown values are skipped, except privacy.
 | ROUTE_CHANGED | hash change | `route` |
 | MAP_STATUS | offline map service | `offlineMap` |
 
-Every state change re-renders the current screen from its view model.
+PICKS_SAVED (picks link or a tap in the app) updates picks. Every state change re-renders the current screen from its view model, but only when the view model actually changed, and never while a text field has focus, so the minute tick cannot interrupt typing a note.
 
 ### 5.3 Routes
 
@@ -339,7 +339,7 @@ Every state change re-renders the current screen from its view model.
 |---|---|---|
 | `shell-{build}` | index.html, CSS, all JS modules, vendor files, icons, manifest | Downloaded at install. `{build}` is the git commit, written into sw.js by the deploy script, so every deploy creates a new shell cache. Old shell caches are deleted on activate. |
 | `data` | data/data.json | Stale-while-revalidate with validation in the service worker: the cached copy is served immediately; when online, a fresh copy is fetched in the background and written to the cache only if it is JSON and passes `validateData`. If its `dataVersion` differs, the page gets an UPDATE_FOUND message. A broken or non-JSON response is discarded, so the cache always holds the last good copy. |
-| (shared code) | `src/logic/validate.js` | `sw.js` is registered as a module service worker (supported by Chrome on Android), so it imports the same `validate.js` the tests cover. |
+| (shared code) | `src/logic/validate.js` | `sw.js` is registered as a module service worker (supported by Chrome on Android), so it imports the same validate.js the tests cover. validate.js is plain JavaScript with the schema rules written as code (no JSON import); data/schema.json is generated from it for documentation. A test registers the service worker under the /nyc-trip-app/ path, as on GitHub Pages. |
 | `map` | map/manhattan.pmtiles (whole file) | Downloaded once, only when the user taps "Download offline map" (the prompt shows the size and recommends Wi-Fi). Read locally with `PMTiles(FileSource(blob))`, so no range requests reach the network. |
 
 ### 6.2 Update rules
@@ -359,7 +359,7 @@ Every state change re-renders the current screen from its view model.
 ### 6.4 First-run sequence
 
 1. Load shell, register service worker, show home within 1 second from cache.
-2. Load data (cache first).
+2. Load data (cache first). While data is loading, screens show a short loading placeholder, never the empty "no data" message.
 3. Ask for location only when the user opens a screen that needs it, with a one-line reason first.
 4. Offer the offline map download with its size; recommend Wi-Fi. Never download it without a tap.
 
@@ -372,7 +372,7 @@ Every state change re-renders the current screen from its view model.
 | Wi-Fi login page (LinkNYC, subway Wi-Fi) | The browser reports online but requests return a login page. Non-JSON responses are treated as offline without an error banner. |
 | Edge back-swipe with gloves | Primary buttons stay 24 px from screen edges; each route restores its scroll position. |
 | GPS slow or inaccurate | Uses last known spot labelled with its age; accuracy over 150 m shows "approximate". |
-| No network | Offline banner; everything except links and Go keeps working; link buttons show "needs internet". |
+| No network | Offline banner; everything except YouTube, Instagram and ticket links keeps working; those buttons show "needs internet"; Go opens the app's offline map at the destination. |
 | First ever open with no network | Cannot work (nothing cached yet). Mitigated by installing before the flight (acceptance test step). |
 | data.json broken or wrong schema | The service worker discards it and keeps the last good copy; the debug screen shows the rejected version. |
 | No data at all | Empty states with a clear message; no blank screens. |
@@ -430,7 +430,7 @@ Every state change re-renders the current screen from its view model.
 | rankRestrooms | full-only filter; closes-before-arrival goes to group C; unknown hours in group B; tie-breaks by rating then roomy then name |
 | jazzTonight | section order; extras limit 3 and 30-minute transit filter; set at 12:30 AM belongs to the previous night; show 45 minutes in is listed as in progress; show 61 minutes in drops off; optional end respected |
 | aroundMe | radius filter; category toggles; closed and closes-before-arrival left out with the right count; fallback 3 nearest per category |
-| comfort | order, maximum 3, unknown privacy shown as warn |
+| comfort | order, maximum 3, unknown privacy shown as warn. Also: format (fmtAge same day, 3 days old, clock in the future); picks (fragment read before routing, address replaced with #/jazz); tonightVenues (one row per venue with several sets); hours export (split midnight ranges rejected); vendor file hashes match the pinned versions; service worker registers under /nyc-trip-app/ |
 | links | walking under 15 minutes, transit at 15; no origin in URL; non-https rejected |
 | validate | each schema rule rejects a bad row; unknown field rejected |
 
