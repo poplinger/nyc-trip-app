@@ -1,0 +1,387 @@
+
+> nyc-trip-app@1.0.0 pretest
+> node scripts/precache.mjs
+
+precache.json: 43 files
+
+> nyc-trip-app@1.0.0 test
+> npm run test:unit && npm run test:e2e
+
+
+> nyc-trip-app@1.0.0 test:unit
+> node --test "tests/unit/*.test.js"
+
+TAP version 13
+# Subtest: radius, full-only, closed left out with count, venue deduplicated
+ok 1 - radius, full-only, closed left out with count, venue deduplicated
+  ---
+  duration_ms: 5.127439
+  type: 'test'
+  ...
+# Subtest: category toggles
+ok 2 - category toggles
+  ---
+  duration_ms: 0.660698
+  type: 'test'
+  ...
+# Subtest: fallback: 3 nearest per category when nothing in range
+ok 3 - fallback: 3 nearest per category when nothing in range
+  ---
+  duration_ms: 2.464496
+  type: 'test'
+  ...
+# Subtest: no position asks for location
+ok 4 - no position asks for location
+  ---
+  duration_ms: 0.157142
+  type: 'test'
+  ...
+# Subtest: map items: open places and tonight venues, with or without position
+ok 5 - map items: open places and tonight venues, with or without position
+  ---
+  duration_ms: 1.104924
+  type: 'test'
+  ...
+# app code 84 KB, whole app 460 KB
+# Subtest: vendor files match their pinned hashes
+ok 6 - vendor files match their pinned hashes
+  ---
+  duration_ms: 2.577948
+  type: 'test'
+  ...
+# Subtest: size budgets: app code under 150 KB, whole app under 600 KB (map file excluded)
+ok 7 - size budgets: app code under 150 KB, whole app under 600 KB (map file excluded)
+  ---
+  duration_ms: 2.25062
+  type: 'test'
+  ...
+# Subtest: shipped data.json is valid
+ok 8 - shipped data.json is valid
+  ---
+  duration_ms: 4.367356
+  type: 'test'
+  ...
+# Subtest: each rule rejects a bad row
+ok 9 - each rule rejects a bad row
+  ---
+  duration_ms: 10.912793
+  type: 'test'
+  ...
+# Subtest: unknown fields rejected (privacy guard)
+ok 10 - unknown fields rejected (privacy guard)
+  ---
+  duration_ms: 1.81323
+  type: 'test'
+  ...
+# Subtest: hours text parsing
+ok 11 - hours text parsing
+  ---
+  duration_ms: 1.112928
+  type: 'test'
+  ...
+# Subtest: split midnight ranges rejected, single overnight and 24-hour accepted
+ok 12 - split midnight ranges rejected, single overnight and 24-hour accepted
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  ...
+# Subtest: overrides text
+ok 13 - overrides text
+  ---
+  duration_ms: 0.29139
+  type: 'test'
+  ...
+# Subtest: export: drops private columns, builds picks link, refuses bad rows
+ok 14 - export: drops private columns, builds picks link, refuses bad rows
+  ---
+  duration_ms: 1.184339
+  type: 'test'
+  ...
+# Subtest: zero distance is 1 minute
+ok 15 - zero distance is 1 minute
+  ---
+  duration_ms: 0.766825
+  type: 'test'
+  ...
+# Subtest: design table examples (4.1)
+ok 16 - design table examples (4.1)
+  ---
+  duration_ms: 0.194008
+  type: 'test'
+  ...
+# Subtest: 10-minute radius is 667 m straight line
+ok 17 - 10-minute radius is 667 m straight line
+  ---
+  duration_ms: 1.441976
+  type: 'test'
+  ...
+# Subtest: radius edge: 666 m is 10 min, 668 m is 11 min
+ok 18 - radius edge: 666 m is 10 min, 668 m is 11 min
+  ---
+  duration_ms: 0.27935
+  type: 'test'
+  ...
+# Subtest: NYC box
+ok 19 - NYC box
+  ---
+  duration_ms: 0.317699
+  type: 'test'
+  ...
+# Subtest: sections in order; picks from the phone
+ok 20 - sections in order; picks from the phone
+  ---
+  duration_ms: 3.559509
+  type: 'test'
+  ...
+# Subtest: extras: max 3, within 30 min transit, by start
+ok 21 - extras: max 3, within 30 min transit, by start
+  ---
+  duration_ms: 2.189184
+  type: 'test'
+  ...
+# Subtest: no position: first 3 extras, distance unknown
+ok 22 - no position: first 3 extras, distance unknown
+  ---
+  duration_ms: 0.847555
+  type: 'test'
+  ...
+# Subtest: 12:30 AM set belongs to the previous night
+ok 23 - 12:30 AM set belongs to the previous night
+  ---
+  duration_ms: 1.600113
+  type: 'test'
+  ...
+# Subtest: in progress at 45 min, gone at 61 min; optional end respected
+ok 24 - in progress at 45 min, gone at 61 min; optional end respected
+  ---
+  duration_ms: 0.472679
+  type: 'test'
+  ...
+# Subtest: window rolls over at 4 AM without reload
+ok 25 - window rolls over at 4 AM without reload
+  ---
+  duration_ms: 0.446585
+  type: 'test'
+  ...
+# Subtest: tonightVenues: one row per venue, earliest still-active set, same rule as Jazz Tonight
+ok 26 - tonightVenues: one row per venue, earliest still-active set, same rule as Jazz Tonight
+  ---
+  duration_ms: 1.610867
+  type: 'test'
+  ...
+# Subtest: links are https only
+ok 27 - links are https only
+  ---
+  duration_ms: 0.629706
+  type: 'test'
+  ...
+# Subtest: priority sorts before start time, in picks and extras
+ok 28 - priority sorts before start time, in picks and extras
+  ---
+  duration_ms: 1.084418
+  type: 'test'
+  ...
+# Subtest: nyLocalToMs round trip, winter and summer offsets
+ok 29 - nyLocalToMs round trip, winter and summer offsets
+  ---
+  duration_ms: 2.817253
+  type: 'test'
+  ...
+# Subtest: daylight-saving day (March 8, 2026)
+ok 30 - daylight-saving day (March 8, 2026)
+  ---
+  duration_ms: 0.330956
+  type: 'test'
+  ...
+# Subtest: weekday of a date
+ok 31 - weekday of a date
+  ---
+  duration_ms: 0.113038
+  type: 'test'
+  ...
+# Subtest: parseRange
+ok 32 - parseRange
+  ---
+  duration_ms: 1.088174
+  type: 'test'
+  ...
+# Subtest: Fri 18:00-02:00 at Sat 1:15 AM: open, closes in 45
+ok 33 - Fri 18:00-02:00 at Sat 1:15 AM: open, closes in 45
+  ---
+  duration_ms: 0.404615
+  type: 'test'
+  ...
+# Subtest: Sat 1:31 AM: closing soon, closes in 29
+ok 34 - Sat 1:31 AM: closing soon, closes in 29
+  ---
+  duration_ms: 0.188239
+  type: 'test'
+  ...
+# Subtest: Sat 2:00 AM: closed
+ok 35 - Sat 2:00 AM: closed
+  ---
+  duration_ms: 0.241923
+  type: 'test'
+  ...
+# Subtest: holiday override closes Dec 25
+ok 36 - holiday override closes Dec 25
+  ---
+  duration_ms: 0.242053
+  type: 'test'
+  ...
+# Subtest: null hours: unknown
+ok 37 - null hours: unknown
+  ---
+  duration_ms: 0.326734
+  type: 'test'
+  ...
+# Subtest: 24-hour days join across midnight
+ok 38 - 24-hour days join across midnight
+  ---
+  duration_ms: 0.435191
+  type: 'test'
+  ...
+# Subtest: Dec 24 evening range carries into a closed Dec 25
+ok 39 - Dec 24 evening range carries into a closed Dec 25
+  ---
+  duration_ms: 0.19515
+  type: 'test'
+  ...
+# Subtest: opensInMin looks across a closed holiday (48 h)
+ok 40 - opensInMin looks across a closed holiday (48 h)
+  ---
+  duration_ms: 0.254781
+  type: 'test'
+  ...
+# Subtest: phone time zone does not matter (Israel)
+ok 41 - phone time zone does not matter (Israel)
+  ---
+  duration_ms: 1.102223
+  type: 'test'
+  ...
+# Subtest: next 4 AM before and after 4 AM
+ok 42 - next 4 AM before and after 4 AM
+  ---
+  duration_ms: 0.341102
+  type: 'test'
+  ...
+# 500 places: 41.5 ms
+# Subtest: 500 places recompute well under 50 ms (N4)
+ok 43 - 500 places recompute well under 50 ms (N4)
+  ---
+  duration_ms: 44.019993
+  type: 'test'
+  ...
+# Subtest: full-only filter on by default
+ok 44 - full-only filter on by default
+  ---
+  duration_ms: 4.102129
+  type: 'test'
+  ...
+# Subtest: groups: open, unknown hours, closes before arrival; closed hidden
+ok 45 - groups: open, unknown hours, closes before arrival; closed hidden
+  ---
+  duration_ms: 0.676281
+  type: 'test'
+  ...
+# Subtest: tie-break: walk, then rating (unrated = 3), then roomy, then name
+ok 46 - tie-break: walk, then rating (unrated = 3), then roomy, then name
+  ---
+  duration_ms: 0.551126
+  type: 'test'
+  ...
+# Subtest: access tag appears (R2)
+ok 47 - access tag appears (R2)
+  ---
+  duration_ms: 0.314514
+  type: 'test'
+  ...
+# Subtest: offer other restrooms when no full-privacy one within 20 min
+ok 48 - offer other restrooms when no full-privacy one within 20 min
+  ---
+  duration_ms: 1.312784
+  type: 'test'
+  ...
+# Subtest: no position: still listed, walk unknown
+ok 49 - no position: still listed, walk unknown
+  ---
+  duration_ms: 0.179275
+  type: 'test'
+  ...
+# Subtest: comfort: order, max 3, unknown privacy is warn
+ok 50 - comfort: order, max 3, unknown privacy is warn
+  ---
+  duration_ms: 2.79938
+  type: 'test'
+  ...
+# Subtest: links: walking under 15, transit at 15, no origin, https only
+ok 51 - links: walking under 15, transit at 15, no origin, https only
+  ---
+  duration_ms: 0.339854
+  type: 'test'
+  ...
+# Subtest: go action: in-app map only when offline and the offline map is ready
+ok 52 - go action: in-app map only when offline and the offline map is ready
+  ---
+  duration_ms: 0.176087
+  type: 'test'
+  ...
+# Subtest: fmtAge: today, yesterday, 3 days, future clock, invalid
+ok 53 - fmtAge: today, yesterday, 3 days, future clock, invalid
+  ---
+  duration_ms: 1.532038
+  type: 'test'
+  ...
+# Subtest: fmtTime
+ok 54 - fmtTime
+  ---
+  duration_ms: 0.143947
+  type: 'test'
+  ...
+# Subtest: picks: valid, unknown ids, malformed parts
+ok 55 - picks: valid, unknown ids, malformed parts
+  ---
+  duration_ms: 0.665039
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 779.532784
+
+> nyc-trip-app@1.0.0 test:e2e
+> node scripts/precache.mjs && playwright test
+
+precache.json: 43 files
+
+Running 18 tests using 1 worker
+
+  ✓   1 tests/e2e/app.spec.js:8:1 › home is the map with three buttons at least 48 px, no console errors, CSP present (1.3s)
+  ✓   2 tests/e2e/app.spec.js:22:1 › restrooms: nearest open full-privacy first; filter changes the list (475ms)
+  ✓   3 tests/e2e/app.spec.js:30:1 › jazz: picks link loads picks and priority; sections in order; links are https (431ms)
+  ✓   4 tests/e2e/app.spec.js:39:1 › around me at three spots; Map, Both and List views; fallback when nothing is near (2.0s)
+  ✓   5 tests/e2e/app.spec.js:55:1 › place card: Go link has destination only; rating survives a reload (664ms)
+  ✓   6 tests/e2e/app.spec.js:64:1 › location denied: the spot picker opens and works (559ms)
+  ✓   7 tests/e2e/app.spec.js:78:1 › clock: late night, after 2 AM, Christmas Day and New Year (1.0s)
+  ✓   8 tests/e2e/app.spec.js:89:1 › back button returns to the previous screen inside the app (1.0s)
+  ✓   9 tests/e2e/app.spec.js:100:1 › accessibility scan: no serious or critical issues on each screen (6.3s)
+  ✓  10 tests/e2e/app.spec.js:110:1 › offline: every screen and the saved map work with no network; Go opens the in-app map (4.1s)
+  ✓  11 tests/e2e/app.spec.js:128:1 › offline without the saved map: Go falls back to the Google Maps link (734ms)
+  ✓  12 tests/e2e/app.spec.js:139:1 › data update: new version offered by a banner; broken data is ignored (2.2s)
+[WebServer] (node:6114) [DEP0066] DeprecationWarning: OutgoingMessage.prototype._headers is deprecated
+[WebServer] (Use `node --trace-deprecation ...` to show where the warning was created)
+  ✓  13 tests/e2e/app.spec.js:161:1 › service worker registers and validates data under the /nyc-trip-app/ path (622ms)
+  ✓  14 tests/e2e/app.spec.js:173:1 › installable: manifest with icons, standalone display, service worker in control (964ms)
+  -  15 tests/e2e/live.spec.js:3:1 › live: app loads, service worker takes control, app works offline after reload
+  ✓  16 tests/e2e/map-spike.spec.js:2:1 › offline map file renders tiles with no network (2.7s)
+  ✓  17 tests/e2e/offline-spike.spec.js:2:1 › spike works offline after first visit (427ms)
+MEMORY PROBE {"blobSizeMB":40,"heapDeltaAfterBlobAndSliceMB":0,"sliceKB":64}
+  ✓  18 tests/e2e/vector-spike.spec.js:2:1 › vector offline map renders with protomaps-leaflet + pmtiles 3.2.1 FileSource, offline (6.4s)
+
+  1 skipped
+  17 passed (34.2s)

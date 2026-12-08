@@ -13,7 +13,7 @@ export function topbar(state, actions, { title, back } = {}) {
   return h('header', { class: 'topbar' },
     back ? h('button', { class: 'back', 'aria-label': 'Back', onclick: actions.back, text: '‹' }) : h('span', { class: 'clock', text: fmtClock(state.now) }),
     title ? h('h1', { text: title }) : null,
-    h('button', { class: `where${stale ? ' stale' : ''}`, onclick: actions.openPicker, 'aria-label': 'Change location' }, h('b', { text: where })));
+    h('button', { class: `where${stale ? ' stale' : ''}`, onclick: actions.openPicker, title: 'Change location' }, h('b', { text: where })));
 }
 export function emptyState(title, text, button) {
   return h('div', { class: 'empty' }, h('b', { text: title }), text, button || null);

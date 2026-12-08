@@ -24,11 +24,12 @@ export function renderHome(state, root, actions) {
   root.replaceChildren(
     topbar(state, actions),
     host.el,
-    h('section', { class: 'home-panel' },
+    h('main', { class: 'home-panel' },
       next ? h('p', { class: 'home-next' }, 'Next pick: ', h('b', { text: `${next.show.artist}, ${fmtTime(nyParts(next.startMs).minutes)}` })) : null,
       h('nav', { class: 'doors', 'aria-label': 'Main' },
         door('restroom', '#/restrooms', '🚻', 'Restroom'),
         door('jazz', '#/jazz', '🎷', 'Jazz tonight'),
         door('around', '#/around', '📍', 'Around me')),
-      h('div', { class: 'home-foot' }, mapNote, state.data ? h('span', { class: 'age', text: fmtAge(Date.parse(state.data.generatedAt), state.now) }) : null)));
+      state.installPrompt ? h('button', { class: 'btn install', onclick: actions.install, text: 'Install the app' }) : null,
+      h('div', { class: 'home-foot' }, mapNote, state.data ? h('a', { class: 'age', href: '#/settings', text: `${fmtAge(Date.parse(state.data.generatedAt), state.now)} ⚙` }) : h('a', { class: 'age', href: '#/settings', text: '⚙ Settings' }))));
 }

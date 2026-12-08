@@ -19,6 +19,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Get the offline map for the offline tests
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: mkdir -p map && gh release download map-v1 -p manhattan.pmtiles -D map
       - run: npm test
       - uses: actions/upload-artifact@v4
         if: always()
@@ -56,7 +59,7 @@ jobs:
       - run: sleep 30
       - name: Offline tests against the live site
         env: { BASE_URL: 'https://poplinger.github.io/nyc-trip-app/' }
-        run: npx playwright test tests/e2e/offline-spike.spec.js tests/e2e/map-spike.spec.js tests/e2e/vector-spike.spec.js
+        run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: live-proof, path: docs/proof }

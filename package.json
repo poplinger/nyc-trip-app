@@ -10,7 +10,8 @@
   "scripts": {
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "node --test \"tests/unit/*.test.js\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "node scripts/precache.mjs && playwright test",
+    "pretest": "node scripts/precache.mjs"
   },
   "repository": {
     "type": "git",

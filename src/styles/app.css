@@ -148,3 +148,5 @@ textarea { width: 100%; min-height: 80px; margin-top: 10px; padding: 12px; borde
   .door:active { transform: scale(.985); }
 }
 .map-host .leaflet-tile { width: 257px !important; height: 257px !important; } /* hides hairline seams between vector tiles */
+.home-foot .age { color: var(--mist); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
+.btn.install { width: 100%; margin-top: 10px; border-color: var(--seafoam); color: var(--seafoam); }

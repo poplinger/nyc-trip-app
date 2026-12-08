@@ -4,3 +4,5 @@ tools/
 map/*.pmtiles
 test-results/
 playwright-report/
+precache.json
+.subpath/
