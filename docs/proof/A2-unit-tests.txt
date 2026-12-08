@@ -1,0 +1,317 @@
+TAP version 13
+# Subtest: radius, full-only, closed left out with count, venue deduplicated
+ok 1 - radius, full-only, closed left out with count, venue deduplicated
+  ---
+  duration_ms: 4.331183
+  type: 'test'
+  ...
+# Subtest: category toggles
+ok 2 - category toggles
+  ---
+  duration_ms: 0.68949
+  type: 'test'
+  ...
+# Subtest: fallback: 3 nearest per category when nothing in range
+ok 3 - fallback: 3 nearest per category when nothing in range
+  ---
+  duration_ms: 2.426724
+  type: 'test'
+  ...
+# Subtest: no position asks for location
+ok 4 - no position asks for location
+  ---
+  duration_ms: 0.102579
+  type: 'test'
+  ...
+# Subtest: shipped data.json is valid
+ok 5 - shipped data.json is valid
+  ---
+  duration_ms: 4.765507
+  type: 'test'
+  ...
+# Subtest: each rule rejects a bad row
+ok 6 - each rule rejects a bad row
+  ---
+  duration_ms: 11.537829
+  type: 'test'
+  ...
+# Subtest: unknown fields rejected (privacy guard)
+ok 7 - unknown fields rejected (privacy guard)
+  ---
+  duration_ms: 1.875093
+  type: 'test'
+  ...
+# Subtest: hours text parsing
+ok 8 - hours text parsing
+  ---
+  duration_ms: 1.238447
+  type: 'test'
+  ...
+# Subtest: split midnight ranges rejected, single overnight and 24-hour accepted
+ok 9 - split midnight ranges rejected, single overnight and 24-hour accepted
+  ---
+  duration_ms: 0.380816
+  type: 'test'
+  ...
+# Subtest: overrides text
+ok 10 - overrides text
+  ---
+  duration_ms: 0.363155
+  type: 'test'
+  ...
+# Subtest: export: drops private columns, builds picks link, refuses bad rows
+ok 11 - export: drops private columns, builds picks link, refuses bad rows
+  ---
+  duration_ms: 1.267873
+  type: 'test'
+  ...
+# Subtest: zero distance is 1 minute
+ok 12 - zero distance is 1 minute
+  ---
+  duration_ms: 0.878353
+  type: 'test'
+  ...
+# Subtest: design table examples (4.1)
+ok 13 - design table examples (4.1)
+  ---
+  duration_ms: 0.201119
+  type: 'test'
+  ...
+# Subtest: 10-minute radius is 667 m straight line
+ok 14 - 10-minute radius is 667 m straight line
+  ---
+  duration_ms: 1.002328
+  type: 'test'
+  ...
+# Subtest: radius edge: 666 m is 10 min, 668 m is 11 min
+ok 15 - radius edge: 666 m is 10 min, 668 m is 11 min
+  ---
+  duration_ms: 0.169304
+  type: 'test'
+  ...
+# Subtest: NYC box
+ok 16 - NYC box
+  ---
+  duration_ms: 0.269416
+  type: 'test'
+  ...
+# Subtest: sections in order; picks from the phone
+ok 17 - sections in order; picks from the phone
+  ---
+  duration_ms: 3.54674
+  type: 'test'
+  ...
+# Subtest: extras: max 3, within 30 min transit, by start
+ok 18 - extras: max 3, within 30 min transit, by start
+  ---
+  duration_ms: 2.064207
+  type: 'test'
+  ...
+# Subtest: no position: first 3 extras, distance unknown
+ok 19 - no position: first 3 extras, distance unknown
+  ---
+  duration_ms: 0.983017
+  type: 'test'
+  ...
+# Subtest: 12:30 AM set belongs to the previous night
+ok 20 - 12:30 AM set belongs to the previous night
+  ---
+  duration_ms: 1.660982
+  type: 'test'
+  ...
+# Subtest: in progress at 45 min, gone at 61 min; optional end respected
+ok 21 - in progress at 45 min, gone at 61 min; optional end respected
+  ---
+  duration_ms: 0.496105
+  type: 'test'
+  ...
+# Subtest: window rolls over at 4 AM without reload
+ok 22 - window rolls over at 4 AM without reload
+  ---
+  duration_ms: 0.455542
+  type: 'test'
+  ...
+# Subtest: tonightVenues: one row per venue, earliest still-active set, same rule as Jazz Tonight
+ok 23 - tonightVenues: one row per venue, earliest still-active set, same rule as Jazz Tonight
+  ---
+  duration_ms: 1.833111
+  type: 'test'
+  ...
+# Subtest: links are https only
+ok 24 - links are https only
+  ---
+  duration_ms: 0.667498
+  type: 'test'
+  ...
+# Subtest: nyLocalToMs round trip, winter and summer offsets
+ok 25 - nyLocalToMs round trip, winter and summer offsets
+  ---
+  duration_ms: 2.72616
+  type: 'test'
+  ...
+# Subtest: daylight-saving day (March 8, 2026)
+ok 26 - daylight-saving day (March 8, 2026)
+  ---
+  duration_ms: 0.392662
+  type: 'test'
+  ...
+# Subtest: weekday of a date
+ok 27 - weekday of a date
+  ---
+  duration_ms: 0.117627
+  type: 'test'
+  ...
+# Subtest: parseRange
+ok 28 - parseRange
+  ---
+  duration_ms: 1.008914
+  type: 'test'
+  ...
+# Subtest: Fri 18:00-02:00 at Sat 1:15 AM: open, closes in 45
+ok 29 - Fri 18:00-02:00 at Sat 1:15 AM: open, closes in 45
+  ---
+  duration_ms: 0.415296
+  type: 'test'
+  ...
+# Subtest: Sat 1:31 AM: closing soon, closes in 29
+ok 30 - Sat 1:31 AM: closing soon, closes in 29
+  ---
+  duration_ms: 0.268984
+  type: 'test'
+  ...
+# Subtest: Sat 2:00 AM: closed
+ok 31 - Sat 2:00 AM: closed
+  ---
+  duration_ms: 0.249919
+  type: 'test'
+  ...
+# Subtest: holiday override closes Dec 25
+ok 32 - holiday override closes Dec 25
+  ---
+  duration_ms: 0.236974
+  type: 'test'
+  ...
+# Subtest: null hours: unknown
+ok 33 - null hours: unknown
+  ---
+  duration_ms: 0.377186
+  type: 'test'
+  ...
+# Subtest: 24-hour days join across midnight
+ok 34 - 24-hour days join across midnight
+  ---
+  duration_ms: 0.539219
+  type: 'test'
+  ...
+# Subtest: Dec 24 evening range carries into a closed Dec 25
+ok 35 - Dec 24 evening range carries into a closed Dec 25
+  ---
+  duration_ms: 0.293555
+  type: 'test'
+  ...
+# Subtest: opensInMin looks across a closed holiday (48 h)
+ok 36 - opensInMin looks across a closed holiday (48 h)
+  ---
+  duration_ms: 0.238188
+  type: 'test'
+  ...
+# Subtest: phone time zone does not matter (Israel)
+ok 37 - phone time zone does not matter (Israel)
+  ---
+  duration_ms: 1.156196
+  type: 'test'
+  ...
+# Subtest: next 4 AM before and after 4 AM
+ok 38 - next 4 AM before and after 4 AM
+  ---
+  duration_ms: 0.406002
+  type: 'test'
+  ...
+# 500 places: 29.9 ms
+# Subtest: 500 places recompute well under 50 ms (N4)
+ok 39 - 500 places recompute well under 50 ms (N4)
+  ---
+  duration_ms: 32.782371
+  type: 'test'
+  ...
+# Subtest: full-only filter on by default
+ok 40 - full-only filter on by default
+  ---
+  duration_ms: 3.00293
+  type: 'test'
+  ...
+# Subtest: groups: open, unknown hours, closes before arrival; closed hidden
+ok 41 - groups: open, unknown hours, closes before arrival; closed hidden
+  ---
+  duration_ms: 0.489828
+  type: 'test'
+  ...
+# Subtest: tie-break: walk, then rating (unrated = 3), then roomy, then name
+ok 42 - tie-break: walk, then rating (unrated = 3), then roomy, then name
+  ---
+  duration_ms: 0.401067
+  type: 'test'
+  ...
+# Subtest: access tag appears (R2)
+ok 43 - access tag appears (R2)
+  ---
+  duration_ms: 0.195316
+  type: 'test'
+  ...
+# Subtest: offer other restrooms when no full-privacy one within 20 min
+ok 44 - offer other restrooms when no full-privacy one within 20 min
+  ---
+  duration_ms: 0.989159
+  type: 'test'
+  ...
+# Subtest: no position: still listed, walk unknown
+ok 45 - no position: still listed, walk unknown
+  ---
+  duration_ms: 0.132031
+  type: 'test'
+  ...
+# Subtest: comfort: order, max 3, unknown privacy is warn
+ok 46 - comfort: order, max 3, unknown privacy is warn
+  ---
+  duration_ms: 1.170876
+  type: 'test'
+  ...
+# Subtest: links: walking under 15, transit at 15, no origin, https only
+ok 47 - links: walking under 15, transit at 15, no origin, https only
+  ---
+  duration_ms: 0.232163
+  type: 'test'
+  ...
+# Subtest: go action: in-app map only when offline and the offline map is ready
+ok 48 - go action: in-app map only when offline and the offline map is ready
+  ---
+  duration_ms: 0.094683
+  type: 'test'
+  ...
+# Subtest: fmtAge: today, yesterday, 3 days, future clock, invalid
+ok 49 - fmtAge: today, yesterday, 3 days, future clock, invalid
+  ---
+  duration_ms: 0.686047
+  type: 'test'
+  ...
+# Subtest: fmtTime
+ok 50 - fmtTime
+  ---
+  duration_ms: 0.178334
+  type: 'test'
+  ...
+# Subtest: picks: valid, unknown ids, malformed parts
+ok 51 - picks: valid, unknown ids, malformed parts
+  ---
+  duration_ms: 0.392807
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 586.022093

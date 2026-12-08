@@ -8,7 +8,9 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "playwright test"
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -31,5 +33,6 @@
     "pmtiles": "^3.2.1",
     "protomaps-leaflet": "^5.1.0"
   },
-  "private": true
+  "private": true,
+  "type": "module"
 }

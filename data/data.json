@@ -1,0 +1,1105 @@
+{
+ "schemaVersion": 1,
+ "dataVersion": "sample-1",
+ "generatedAt": "2026-12-08T18:00:00.000Z",
+ "restrooms": [
+  {
+   "id": "r-001",
+   "name": "Sample Hotel Lobby W 72nd",
+   "area": "UWS",
+   "lat": 40.7779,
+   "lng": -73.981,
+   "privacy": "full",
+   "roomy": "yes",
+   "access": "ask",
+   "hours": {
+    "mon": [
+     "00:00-24:00"
+    ],
+    "tue": [
+     "00:00-24:00"
+    ],
+    "wed": [
+     "00:00-24:00"
+    ],
+    "thu": [
+     "00:00-24:00"
+    ],
+    "fri": [
+     "00:00-24:00"
+    ],
+    "sat": [
+     "00:00-24:00"
+    ],
+    "sun": [
+     "00:00-24:00"
+    ]
+   },
+   "notes": "Single room past the elevators",
+   "source": "https://example.com/sample",
+   "confidence": "high",
+   "lastChecked": "2026-12-08"
+  },
+  {
+   "id": "r-002",
+   "name": "Sample Bookstore Broadway",
+   "area": "UWS",
+   "lat": 40.7745,
+   "lng": -73.982,
+   "privacy": "full",
+   "roomy": "unknown",
+   "access": "customers",
+   "hours": {
+    "mon": [
+     "09:00-22:00"
+    ],
+    "tue": [
+     "09:00-22:00"
+    ],
+    "wed": [
+     "09:00-22:00"
+    ],
+    "thu": [
+     "09:00-22:00"
+    ],
+    "fri": [
+     "09:00-22:00"
+    ],
+    "sat": [
+     "09:00-22:00"
+    ],
+    "sun": [
+     "09:00-22:00"
+    ]
+   },
+   "source": "https://example.com/sample",
+   "confidence": "medium",
+   "lastChecked": "2026-12-08"
+  },
+  {
+   "id": "r-003",
+   "name": "Sample Cafe Amsterdam Ave",
+   "area": "UWS",
+   "lat": 40.7802,
+   "lng": -73.979,
+   "privacy": "full",
+   "roomy": "no",
+   "access": "customers",
+   "hours": {
+    "mon": [
+     "07:00-20:00"
+    ],
+    "tue": [
+     "07:00-20:00"
+    ],
+    "wed": [
+     "07:00-20:00"
+    ],
+    "thu": [
+     "07:00-20:00"
+    ],
+    "fri": [
+     "07:00-21:00"
+    ],
+    "sat": [
+     "08:00-21:00"
+    ],
+    "sun": [
+     "08:00-19:00"
+    ]
+   },
+   "overrides": {
+    "2026-12-25": []
+   },
+   "source": "https://example.com/sample",
+   "confidence": "medium",
+   "lastChecked": "2026-12-08"
+  },
+  {
+   "id": "r-004",
+   "name": "Sample Park Restroom",
+   "area": "UWS",
+   "lat": 40.776,
+   "lng": -73.976,
+   "privacy": "partial",
+   "roomy": "yes",
+   "access": "public",
+   "hours": {
+    "mon": [
+     "08:00-16:00"
+    ],
+    "tue": [
+     "08:00-16:00"
+    ],
+    "wed": [
+     "08:00-16:00"
+    ],
+    "thu": [
+     "08:00-16:00"
+    ],
+    "fri": [
+     "08:00-16:00"
+    ],
+    "sat": [
+     "08:00-16:00"
+    ],
+    "sun": [
+     "08:00-16:00"
+    ]
+   },
+   "source": "https://example.com/sample",
+   "confidence": "high",
+   "lastChecked": "2026-12-08"
+  },
+  {
+   "id": "r-005",
+   "name": "Sample Diner Late Night",
+   "area": "Midtown",
+   "lat": 40.7605,
+   "lng": -73.987,
+   "privacy": "full",
+   "roomy": "unknown",
+   "access": "customers",
+   "hours": {
+    "mon": [
+     "11:00-23:00"
+    ],
+    "tue": [
+     "11:00-23:00"
+    ],
+    "wed": [
+     "11:00-23:00"
+    ],
+    "thu": [
+     "11:00-23:00"
+    ],
+    "fri": [
+     "11:00-02:00"
+    ],
+    "sat": [
+     "11:00-02:00"
+    ],
+    "sun": [
+     "11:00-23:00"
+    ]
+   },
+   "source": "https://example.com/sample",
+   "confidence": "low",
+   "lastChecked": "2026-12-08"
+  },
+  {
+   "id": "r-006",
+   "name": "Sample Food Hall Midtown",
+   "area": "Midtown",
+   "lat": 40.754,
+   "lng": -73.984,
+   "privacy": "unknown",
+   "roomy": "unknown",
+   "access": "public",
+   "hours": null,
+   "source": "https://example.com/sample",
+   "confidence": "low",
+   "lastChecked": "2026-12-08"
+  },
+  {
+   "id": "r-007",
+   "name": "Sample Village Hotel",
+   "area": "Village",
+   "lat": 40.735,
+   "lng": -74.001,
+   "privacy": "full",
+   "roomy": "yes",
+   "access": "ask",
+   "hours": {
+    "mon": [
+     "00:00-24:00"
+    ],
+    "tue": [
+     "00:00-24:00"
+    ],
+    "wed": [
+     "00:00-24:00"
+    ],
+    "thu": [
+     "00:00-24:00"
+    ],
+    "fri": [
+     "00:00-24:00"
+    ],
+    "sat": [
+     "00:00-24:00"
+    ],
+    "sun": [
+     "00:00-24:00"
+    ]
+   },
+   "source": "https://example.com/sample",
+   "confidence": "high",
+   "lastChecked": "2026-12-08"
+  },
+  {
+   "id": "r-008",
+   "name": "Sample Harlem Library",
+   "area": "Harlem",
+   "lat": 40.809,
+   "lng": -73.947,
+   "privacy": "full",
+   "roomy": "yes",
+   "access": "public",
+   "hours": {
+    "mon": [
+     "10:00-18:00"
+    ],
+    "tue": [
+     "10:00-20:00"
+    ],
+    "wed": [
+     "10:00-20:00"
+    ],
+    "thu": [
+     "10:00-20:00"
+    ],
+    "fri": [
+     "10:00-18:00"
+    ],
+    "sat": [
+     "10:00-17:00"
+    ],
+    "sun": []
+   },
+   "overrides": {
+    "2026-12-24": [
+     "10:00-14:00"
+    ],
+    "2026-12-25": [],
+    "2027-01-01": []
+   },
+   "source": "https://example.com/sample",
+   "confidence": "high",
+   "lastChecked": "2026-12-08"
+  }
+ ],
+ "venues": [
+  {
+   "id": "v-001",
+   "name": "Sample Club Midtown",
+   "lat": 40.759,
+   "lng": -73.9897,
+   "seating": "seated",
+   "roomySeats": "yes",
+   "standingRisk": "low",
+   "restroomPrivacy": "partial",
+   "url": "https://example.com/sample"
+  },
+  {
+   "id": "v-002",
+   "name": "Sample Hall Columbus Circle",
+   "lat": 40.7686,
+   "lng": -73.9832,
+   "seating": "seated",
+   "roomySeats": "yes",
+   "standingRisk": "low",
+   "restroomPrivacy": "full",
+   "url": "https://example.com/sample"
+  },
+  {
+   "id": "v-003",
+   "name": "Sample Basement Village",
+   "lat": 40.7344,
+   "lng": -74.0027,
+   "seating": "mixed",
+   "roomySeats": "no",
+   "standingRisk": "high",
+   "restroomPrivacy": "unknown",
+   "url": "https://example.com/sample"
+  },
+  {
+   "id": "v-004",
+   "name": "Sample Room Harlem",
+   "lat": 40.8047,
+   "lng": -73.9526,
+   "seating": "seated",
+   "roomySeats": "unknown",
+   "standingRisk": "medium",
+   "restroomPrivacy": "full",
+   "url": "https://example.com/sample"
+  },
+  {
+   "id": "v-005",
+   "name": "Sample Lounge UWS",
+   "lat": 40.779,
+   "lng": -73.98,
+   "seating": "seated",
+   "roomySeats": "yes",
+   "standingRisk": "low",
+   "restroomPrivacy": "full",
+   "url": "https://example.com/sample"
+  }
+ ],
+ "shows": [
+  {
+   "id": "s-001",
+   "start": "2026-12-12T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-002",
+   "start": "2026-12-12T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-003",
+   "start": "2026-12-12T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-004",
+   "start": "2026-12-12T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-12T23:59"
+  },
+  {
+   "id": "s-005",
+   "start": "2026-12-12T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-006",
+   "start": "2026-12-12T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-007",
+   "start": "2026-12-13T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-008",
+   "start": "2026-12-13T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-009",
+   "start": "2026-12-13T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-010",
+   "start": "2026-12-13T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-13T23:59"
+  },
+  {
+   "id": "s-011",
+   "start": "2026-12-13T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-012",
+   "start": "2026-12-13T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-013",
+   "start": "2026-12-14T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-014",
+   "start": "2026-12-14T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-015",
+   "start": "2026-12-14T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-016",
+   "start": "2026-12-14T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-14T23:59"
+  },
+  {
+   "id": "s-017",
+   "start": "2026-12-14T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-018",
+   "start": "2026-12-14T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-019",
+   "start": "2026-12-15T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-020",
+   "start": "2026-12-15T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-021",
+   "start": "2026-12-15T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-022",
+   "start": "2026-12-15T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-15T23:59"
+  },
+  {
+   "id": "s-023",
+   "start": "2026-12-15T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-024",
+   "start": "2026-12-15T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-025",
+   "start": "2026-12-16T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-026",
+   "start": "2026-12-16T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-027",
+   "start": "2026-12-16T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-028",
+   "start": "2026-12-16T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-16T23:59"
+  },
+  {
+   "id": "s-029",
+   "start": "2026-12-16T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-030",
+   "start": "2026-12-16T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-031",
+   "start": "2026-12-17T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-032",
+   "start": "2026-12-17T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-033",
+   "start": "2026-12-17T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-034",
+   "start": "2026-12-17T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-17T23:59"
+  },
+  {
+   "id": "s-035",
+   "start": "2026-12-17T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-036",
+   "start": "2026-12-17T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-037",
+   "start": "2026-12-18T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-038",
+   "start": "2026-12-18T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-039",
+   "start": "2026-12-18T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-040",
+   "start": "2026-12-18T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-18T23:59"
+  },
+  {
+   "id": "s-041",
+   "start": "2026-12-18T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-042",
+   "start": "2026-12-18T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-043",
+   "start": "2026-12-19T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-044",
+   "start": "2026-12-19T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-045",
+   "start": "2026-12-19T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-046",
+   "start": "2026-12-19T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-19T23:59"
+  },
+  {
+   "id": "s-047",
+   "start": "2026-12-19T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-048",
+   "start": "2026-12-19T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-049",
+   "start": "2026-12-20T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-050",
+   "start": "2026-12-20T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-051",
+   "start": "2026-12-20T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-052",
+   "start": "2026-12-20T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-20T23:59"
+  },
+  {
+   "id": "s-053",
+   "start": "2026-12-20T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-054",
+   "start": "2026-12-20T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-055",
+   "start": "2026-12-24T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-056",
+   "start": "2026-12-24T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-057",
+   "start": "2026-12-24T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-058",
+   "start": "2026-12-24T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-24T23:59"
+  },
+  {
+   "id": "s-059",
+   "start": "2026-12-24T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-060",
+   "start": "2026-12-24T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-061",
+   "start": "2026-12-31T19:30",
+   "artist": "Sample Big Band",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-062",
+   "start": "2026-12-31T21:30",
+   "artist": "Sample Big Band (late set)",
+   "venueId": "v-001",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-063",
+   "start": "2026-12-31T20:00",
+   "artist": "Sample Holiday Orchestra",
+   "venueId": "v-002",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-064",
+   "start": "2026-12-31T22:30",
+   "artist": "Sample Late Trio",
+   "venueId": "v-003",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample",
+   "end": "2026-12-31T23:59"
+  },
+  {
+   "id": "s-065",
+   "start": "2026-12-31T20:30",
+   "artist": "Sample Organ Quartet",
+   "venueId": "v-004",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-066",
+   "start": "2026-12-31T19:00",
+   "artist": "Sample Piano Duo",
+   "venueId": "v-005",
+   "priceRange": "$35-$60",
+   "youtube": "https://www.youtube.com/results?search_query=jazz",
+   "tickets": "https://example.com/sample"
+  },
+  {
+   "id": "s-067",
+   "start": "2026-12-14T00:30",
+   "artist": "Sample After-Hours Jam",
+   "venueId": "v-003",
+   "youtube": "https://www.youtube.com/results?search_query=jazz"
+  }
+ ],
+ "food": [
+  {
+   "id": "f-001",
+   "name": "Sample Greek Taverna UWS",
+   "cuisine": "Greek",
+   "lat": 40.7795,
+   "lng": -73.9805,
+   "price": 2,
+   "seating": "comfortable",
+   "lineRisk": "low",
+   "restroomPrivacy": "full",
+   "hours": {
+    "mon": [
+     "11:00-23:00"
+    ],
+    "tue": [
+     "11:00-23:00"
+    ],
+    "wed": [
+     "11:00-23:00"
+    ],
+    "thu": [
+     "11:00-23:00"
+    ],
+    "fri": [
+     "11:00-23:00"
+    ],
+    "sat": [
+     "11:00-23:00"
+    ],
+    "sun": [
+     "11:00-23:00"
+    ]
+   },
+   "why": "Roomy booths, near home",
+   "source": "https://example.com/sample",
+   "confidence": "medium"
+  },
+  {
+   "id": "f-002",
+   "name": "Sample Levantine Grill",
+   "cuisine": "Levantine",
+   "lat": 40.76,
+   "lng": -73.988,
+   "price": 2,
+   "seating": "ok",
+   "lineRisk": "medium",
+   "restroomPrivacy": "unknown",
+   "hours": {
+    "mon": [
+     "11:00-22:00"
+    ],
+    "tue": [
+     "11:00-22:00"
+    ],
+    "wed": [
+     "11:00-22:00"
+    ],
+    "thu": [
+     "11:00-22:00"
+    ],
+    "fri": [
+     "11:00-01:00"
+    ],
+    "sat": [
+     "11:00-01:00"
+    ],
+    "sun": [
+     "12:00-22:00"
+    ]
+   },
+   "why": "Two blocks from the Midtown club",
+   "source": "https://example.com/sample",
+   "confidence": "medium"
+  },
+  {
+   "id": "f-003",
+   "name": "Sample Romanian Kitchen",
+   "cuisine": "Romanian",
+   "lat": 40.735,
+   "lng": -74,
+   "price": 2,
+   "seating": "comfortable",
+   "lineRisk": "low",
+   "restroomPrivacy": "full",
+   "hours": {
+    "mon": [
+     "17:00-23:00"
+    ],
+    "tue": [
+     "17:00-23:00"
+    ],
+    "wed": [
+     "17:00-23:00"
+    ],
+    "thu": [
+     "17:00-23:00"
+    ],
+    "fri": [
+     "17:00-23:00"
+    ],
+    "sat": [
+     "17:00-23:00"
+    ],
+    "sun": [
+     "17:00-23:00"
+    ]
+   },
+   "overrides": {
+    "2026-12-25": []
+   },
+   "why": "Before a Village late set",
+   "source": "https://example.com/sample",
+   "confidence": "low"
+  },
+  {
+   "id": "f-004",
+   "name": "Sample Pizza Counter",
+   "cuisine": "Pizza",
+   "lat": 40.777,
+   "lng": -73.9815,
+   "price": 1,
+   "seating": "tight",
+   "lineRisk": "high",
+   "restroomPrivacy": "partial",
+   "hours": {
+    "mon": [
+     "11:00-02:00"
+    ],
+    "tue": [
+     "11:00-02:00"
+    ],
+    "wed": [
+     "11:00-02:00"
+    ],
+    "thu": [
+     "11:00-02:00"
+    ],
+    "fri": [
+     "11:00-02:00"
+    ],
+    "sat": [
+     "11:00-02:00"
+    ],
+    "sun": [
+     "11:00-02:00"
+    ]
+   },
+   "source": "https://example.com/sample",
+   "confidence": "medium"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '@playwright/test';
 test('spike works offline after first visit', async ({ page, context }) => {
   await page.goto('spike/index.html');
   await expect(page.locator('#data')).toHaveText('data version spike-1');

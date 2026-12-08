@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '@playwright/test';
 test('vector offline map renders with protomaps-leaflet + pmtiles 3.2.1 FileSource, offline', async ({ page, context }) => {
   await page.goto('spike/vector.html');
   await expect(page.locator('#status')).toHaveText(/painted:[1-9]/, { timeout: 10000 });
