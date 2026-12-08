@@ -26,7 +26,7 @@ jobs:
   deploy:
     needs: [test]
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    environment: { name: github-pages, url: '${{ steps.d2.outputs.page_url || steps.d1.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
       - name: Get the pinned offline map from the map-v1 release
@@ -36,7 +36,13 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
-      - id: d
+      - id: d1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.d1.outcome == 'failure'
+        run: sleep 45
+      - id: d2
+        if: steps.d1.outcome == 'failure'
         uses: actions/deploy-pages@v4
   live-check:
     needs: [deploy]
