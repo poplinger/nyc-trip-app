@@ -15,7 +15,7 @@ Checklist: requirements covered, simplicity, offline correctness, time-zone corr
 | 5 | Offline | Automatic map download "when not metered" relies on network information that Android Chrome does not report reliably, and could spend mobile data. | Fixed: the map downloads only on the user's tap, with the size shown. |
 | 6 | Accessibility | Categories were told apart by color only. | Fixed: each category has an icon as well as a color. |
 | 7 | Logic gap | Jazz extras had no rule when the position is unknown. | Fixed: first 3 extras by start time, labelled "distance unknown". |
-| 8 | Dependencies | protomaps-leaflet ships its own pmtiles 3.2.1; the app's FileSource from pmtiles 4.x may not match. | Open: to be confirmed in the real-map spike before the build; versions pinned. |
+| 8 | Dependencies | protomaps-leaflet ships its own pmtiles 3.2.1; the app's FileSource from pmtiles 4.x may not match. | Fixed in round 2 (see R2-2b): pmtiles pinned to 3.2.1; vector map test passed offline. |
 | 9 | Build | Without a bundler, ES module builds with bare imports cannot load in the browser. | Fixed: use the prebuilt browser files, which were checked to have no external imports. |
 | 10 | Privacy | The site is publicly reachable by anyone who has the address. | Accepted: only public business data is published; nothing personal. |
 | 11 | Cleanup | Spike test pages are part of the deployed site. | Fixed: removed before version 1.0 (section 8.1). |
