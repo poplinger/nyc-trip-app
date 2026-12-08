@@ -22,6 +22,23 @@ Checklist: requirements covered, simplicity, offline correctness, time-zone corr
 | 12 | Security | Would the Content Security Policy block Leaflet? Leaflet sets styles through the DOM API, which CSP allows; map tiles are drawn on canvas or as blob images, both allowed. | Accepted: confirmed by reasoning; verified by the end-to-end tests with the CSP in place. |
 | 13 | Data freshness | Jazz listings go stale faster than restrooms. | Accepted for the MVP: data age is shown on every screen (R14); a stale-jazz warning after 4 days is a v2 candidate. |
 
-## Round 2: independent review (different AI model)
+## Round 2: independent review by a different AI model (December 8, 2026)
 
-Pending. The user runs the reviewer prompt and pastes the findings here.
+The user ran the review package in another AI model. Claude checked each finding; disputed claims were tested before deciding.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| R2-1 | Critical | Jazz shows vanished 30 minutes after start while still playing; `opensInMin` looked ahead 24 hours but the closing rule 48. | Fixed: shows stay listed, dimmed as "started N min ago", until 60 minutes after start (or optional `end` minus 30); optional `end` field added; both look-aheads are 48 hours. |
+| R2-2a | Critical | Reading the 15 to 40 MB map file as a Blob would allocate up to 40 MB of JavaScript memory. | Rejected, with evidence: a 40 MB file read from the Cache API as a Blob, plus a 64 KB slice, added 0 MB to the JavaScript heap in Chrome (Blobs from the cache are disk-backed). |
+| R2-2b | Critical | A separately loaded pmtiles version could fail protomaps-leaflet's internal checks. | Fixed: pmtiles pinned to 3.2.1, the version bundled in protomaps-leaflet. Its source checks only for a string, not `instanceof`. A vector map test with this exact stack rendered offline in the dark style. Closes round-1 item 8. |
+| R2-3 | Major | Continuous high-accuracy `watchPosition` drains the battery and times out at subway exits. | Fixed: on-demand location (fast coarse fix, then one high-accuracy refinement) on screen open, foreground and "Refresh location"; continuous watch only while a map is open. |
+| R2-4 | Major | A light theme is scope creep for a dark, evening-first app. | Fixed: light theme cut from the MVP and moved to v2. |
+| R2-5 | Major | Building the map in every deploy is slow and depends on outside servers. | Fixed, partly a misread: the first design cached the map, but deploys still depended on the cache and the Protomaps servers. The map is now built by a separate workflow into the `map-v1` release; deploys download that pinned file. First build measured: about 19 MB. |
+| R2-6 | Major | A broken data.json could overwrite the cache before validation. | Fixed: the service worker validates before writing; `data-lastgood` removed; non-JSON responses (Wi-Fi login pages) are treated as offline. |
+| R2-7a | Major | Around Me did not say whether closed places are shown. | Fixed: closed and closes-before-arrival places are left out, with a count such as "4 closed nearby". |
+| R2-7b | Major | Walk times too slow (11 minutes for a walk of about 8). | Partly accepted: grid factor lowered from 1.3 to 1.2 (Lincoln Center example now 10 minutes); speed kept at 80 m per minute because the user prefers an unhurried pace; radius stays 10 minutes and can be changed later. |
+| R2-8 | Minor | Missing tests: Dec 24 overnight into a closed Dec 25, ratings storage failure and export, access tag. | Fixed: tests added to the plan. |
+| R2-9 | Minor | The public repository would reveal which shows the user plans to attend and when. | Fixed: the user's picks are no longer in the public data. They are stored on the phone and set with a private link (the part after `#` never reaches a server or the repository) or by tapping in the app. Show listings themselves are public information from venue calendars. Alternative if wanted: a private repository with GitHub Pro (paid). |
+| R2-Q4 | Suggestion | Wi-Fi login pages, gloves and edge back-swipes, Battery Saver. | Fixed: added to failure modes; buttons kept 24 px from edges; scroll position restored per route; manual location one tap away. |
+
+Round 2 summary: 12 findings. 10 fixed, 1 partly accepted, 1 rejected with test evidence.
