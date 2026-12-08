@@ -60,3 +60,18 @@ The user ran version 2.1 through the other AI model again. Result: 9 findings pl
 | R3-9 | Minor | Missing tests for fmtAge and multi-set venues. | Fixed: added, plus picks routing, hours export and vendor hash tests. |
 | R3-S1 | Suggestion | A stale position after a subway ride is not obvious. | Fixed: the top bar always shows location source and age. |
 | R3-S2 | Suggestion | The minute tick could redraw a screen while the user types a note. | Fixed: redraw only when the view model changed and never while a text field has focus. |
+
+## Round 4: third independent review of version 2.2 (December 8, 2026)
+
+6 findings plus 2 suggestions. 5 fixed, 2 partly accepted, 1 already covered. The design is now version 2.3. The findings are now consistency and polish issues; none changes the structure.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| R4-1 | Critical (rated Major by Claude) | Around Me used a 30-minute cut-off for sets in progress while Jazz Tonight used 60, so the screens could disagree. | Fixed: one shared rule, isActiveShow, used by both. |
+| R4-2 | Major | The module service worker importing validate.js could fail silently. | Already covered in round 3 (R3-1); wording tightened: no dependencies, relative .js imports only, subpath registration tested end to end. |
+| R4-3 | Major | Offline Go would open an empty map screen when the offline map is not downloaded. | Fixed: the in-app map opens only when the offline map is ready; otherwise Go opens Google Maps directly. Walking mode is not forced (Google Maps has no offline walking directions). |
+| R4-4 | Major | Minute ticks and foreground events could cause extra redraws and GPS requests. | Partly accepted: the tick fires only when the New York minute changes; foreground events within 2 seconds are ignored; GPS is asked again on foreground only if the last fix is over 2 minutes old. The battery cost was small to begin with. |
+| R4-5 | Minor | A malformed or partly wrong picks link had no defined behavior. | Fixed: bad parts ignored, banner shows how many picks loaded. |
+| R4-6 | Minor | The test plan put unrelated tests in the comfort row. | Fixed: each test moved to the row of the module it tests. |
+| R4-S1 | Suggestion | The tonight window must roll over at 4:00 AM without a reload. | Fixed: test added (the window is recalculated on every tick). |
+| R4-S2 | Suggestion | Android back on nested screens must not leave the app. | Partly accepted: end-to-end test added; manifest already uses standalone display. |
