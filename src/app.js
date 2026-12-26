@@ -12,6 +12,7 @@ import { renderAround } from './screens/around.js';
 import { renderPlace } from './screens/place.js';
 import { picker } from './screens/picker.js';
 import { renderSettings } from './screens/settings.js';
+import { renderTodo } from './screens/todo.js';
 import { h } from './ui/dom.js';
 import { offlineMapStatus, downloadOfflineMap } from './map/map.js';
 
@@ -22,7 +23,7 @@ if (isPicksFragment(location.hash)) { pendingPicks = location.hash; history.repl
 const store = createStore({
   now: now(), pos: initialPosition(), locStatus: 'unknown', online: navigator.onLine,
   data: null, dataStatus: 'loading', ratings: load('ratings.v1', {}), picks: load('picks.v1', {}), priority: load('priority.v1', {}), mapProgress: 0,
-  filters: { restroomsFullOnly: true, aroundCats: { restroom: true, food: true, jazz: true }, aroundView: 'both', ...load('filters.v1', {}) },
+  filters: { restroomsFullOnly: true, aroundView: 'both', todoTab: 'todo', ...load('filters.v1', {}), aroundCats: { restroom: true, food: true, jazz: true, todo: true, coin: true, ...(load('filters.v1', {}).aroundCats || {}) } },
   route: parseRoute(), offlineMap: 'none', pickerOpen: false, banner: null, bannerAction: null, installPrompt: null, build: null, storage: null,
 });
 
@@ -71,6 +72,7 @@ function render() {
   else if (r === 'around') renderAround(s, screen, actions);
   else if (r === 'place') renderPlace(s, screen, actions, s.route.params);
   else if (r === 'settings') renderSettings(s, screen, actions);
+  else if (r === 'todo') renderTodo(s, screen, actions);
   else renderHome(s, screen, actions);
   const extras = [];
   if (s.banner) {
@@ -94,7 +96,7 @@ window.addEventListener('hashchange', () => {
   const route = parseRoute();
   store.set({ route });
   window.scrollTo(0, scroll[JSON.stringify(route)] || 0);
-  if (['restrooms', 'around', 'jazz'].includes(route.name)) maybeLocate();
+  if (['restrooms', 'around', 'jazz', 'todo'].includes(route.name)) maybeLocate();
 });
 window.addEventListener('online', () => store.set({ online: true }));
 window.addEventListener('offline', () => store.set({ online: false }));

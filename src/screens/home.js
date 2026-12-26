@@ -29,7 +29,8 @@ export function renderHome(state, root, actions) {
       h('nav', { class: 'doors', 'aria-label': 'Main' },
         door('restroom', '#/restrooms', '🚻', 'Restroom'),
         door('jazz', '#/jazz', '🎷', 'Jazz tonight'),
-        door('around', '#/around', '📍', 'Around me')),
+        door('around', '#/around', '📍', 'Around me'),
+        door('todo', '#/todo', '🎟', 'Things to do')),
       state.installPrompt ? h('button', { class: 'btn install', onclick: actions.install, text: 'Install the app' }) : null,
       h('div', { class: 'home-foot' }, mapNote, state.data ? h('a', { class: 'age', href: '#/settings', text: `${fmtAge(Date.parse(state.data.generatedAt), state.now)} ⚙` }) : h('a', { class: 'age', href: '#/settings', text: '⚙ Settings' }))));
 }

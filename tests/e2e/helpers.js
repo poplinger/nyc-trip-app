@@ -1,6 +1,6 @@
 export const Q = (now = '2026-12-15T21:10', pos = 'uws') => {
   const P = { uws: [40.7781, -73.9817], midtown: [40.7595, -73.9880], village: [40.7348, -74.0012], far: [40.7010, -74.0120] }[pos];
-  return `?now=${now}&lat=${P[0]}&lng=${P[1]}`;
+  return `?data=sample&now=${now}&lat=${P[0]}&lng=${P[1]}`;
 };
 export async function go(page, hash, now, pos) {
   await page.goto(`${Q(now, pos)}${hash}`);

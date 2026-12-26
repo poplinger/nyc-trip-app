@@ -95,12 +95,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1300,
+                  "duration": 1526,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:01.007Z",
+                  "startTime": "2026-12-26T19:05:34.735Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -147,12 +147,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 475,
+                  "duration": 533,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:02.513Z",
+                  "startTime": "2026-12-26T19:05:36.527Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -199,12 +199,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 431,
+                  "duration": 545,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:03.007Z",
+                  "startTime": "2026-12-26T19:05:37.089Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -251,12 +251,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1995,
+                  "duration": 2844,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:03.468Z",
+                  "startTime": "2026-12-26T19:05:37.666Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -303,12 +303,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 664,
+                  "duration": 754,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:05.479Z",
+                  "startTime": "2026-12-26T19:05:40.527Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -355,12 +355,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 559,
+                  "duration": 616,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:06.162Z",
+                  "startTime": "2026-12-26T19:05:41.297Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -407,12 +407,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1010,
+                  "duration": 1098,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:06.728Z",
+                  "startTime": "2026-12-26T19:05:41.924Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -459,12 +459,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1043,
+                  "duration": 1082,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:07.760Z",
+                  "startTime": "2026-12-26T19:05:43.050Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -511,12 +511,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6334,
+                  "duration": 8128,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:08.819Z",
+                  "startTime": "2026-12-26T19:05:44.145Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -563,12 +563,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4111,
+                  "duration": 4768,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:15.168Z",
+                  "startTime": "2026-12-26T19:05:52.290Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -615,12 +615,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 734,
+                  "duration": 886,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:19.296Z",
+                  "startTime": "2026-12-26T19:05:57.073Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -667,12 +667,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2213,
+                  "duration": 2656,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:20.039Z",
+                  "startTime": "2026-12-26T19:05:57.975Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -719,12 +719,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 622,
+                  "duration": 764,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:22.266Z",
+                  "startTime": "2026-12-26T19:06:00.652Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -771,12 +771,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 964,
+                  "duration": 1235,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:22.900Z",
+                  "startTime": "2026-12-26T19:06:01.438Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -796,6 +796,110 @@
           "id": "a510cc93a867214a2ea0-3bc63686cfc3245ced5c",
           "file": "app.spec.js",
           "line": 173,
+          "column": 1
+        },
+        {
+          "title": "things to do and Coinstar: grouped list, place card with address, pins on the map",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/claude/nyc-trip-app/tests/e2e/app.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T19:06:02.693Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/claude/nyc-trip-app/tests/e2e/app.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a510cc93a867214a2ea0-89b8cfed7411469f52ff",
+          "file": "app.spec.js",
+          "line": 182,
+          "column": 1
+        },
+        {
+          "title": "published data loads without the sample switch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "/home/claude/nyc-trip-app/tests/e2e/app.spec.js",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 428,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T19:06:03.521Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/claude/nyc-trip-app/tests/e2e/app.spec.js",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a510cc93a867214a2ea0-16df89511453bb082f65",
+          "file": "app.spec.js",
+          "line": 195,
           "column": 1
         }
       ]
@@ -832,12 +936,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 112,
+                  "duration": 125,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:23.901Z",
+                  "startTime": "2026-12-26T19:06:03.977Z",
                   "annotations": [
                     {
                       "type": "skip",
@@ -884,12 +988,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2659,
+                  "duration": 2662,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:24.031Z",
+                  "startTime": "2026-12-26T19:06:04.127Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -926,12 +1030,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 427,
+                  "duration": 438,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:26.710Z",
+                  "startTime": "2026-12-26T19:06:06.813Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -968,7 +1072,7 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6397,
+                  "duration": 6735,
                   "errors": [],
                   "stdout": [
                     {
@@ -977,7 +1081,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T22:14:27.157Z",
+                  "startTime": "2026-12-26T19:06:07.268Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -995,9 +1099,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T22:13:59.462Z",
-    "duration": 34225.256,
-    "expected": 17,
+    "startTime": "2026-12-26T19:05:33.150Z",
+    "duration": 40986.973000000005,
+    "expected": 19,
     "skipped": 1,
     "unexpected": 0,
     "flaky": 0

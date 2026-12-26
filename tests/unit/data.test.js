@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { validateData } from '../../src/logic/validate.js';
 import { parseHoursText, parseOverridesText } from '../../src/logic/hours.js';
 import { sheetToData } from '../../scripts/export.mjs';
-const sample = () => JSON.parse(readFileSync(new URL('../../data/data.json', import.meta.url)));
-test('shipped data.json is valid', () => assert.deepEqual(validateData(sample()).errors, []));
+const sample = () => JSON.parse(readFileSync(new URL('../../data/sample.json', import.meta.url)));
+test('sample data is valid', () => assert.deepEqual(validateData(sample()).errors, []));
 test('each rule rejects a bad row', () => {
   const cases = [
     (d) => { d.restrooms[0].privacy = 'maybe'; }, (d) => { d.restrooms[0].lat = 32.1; }, (d) => { d.restrooms[0].source = 'http://x'; },
@@ -49,4 +49,14 @@ test('export: drops private columns, builds picks link, refuses bad rows', () =>
   assert.equal(r.picksFragment, '#picks=yes:s-001;maybe:s-002;p1:s-001'); assert.equal(JSON.stringify(r.data).includes('priority'), false);
   sheet.restrooms[1][8] = 'fri 18:00-24:00; sat 00:00-02:00';
   assert.ok(sheetToData(sheet, 't-1').errors.some((e) => e.field === 'hours'));
+});
+test('places: optional table, two id prefixes, categories checked', () => {
+  const d = sample(); delete d.places; assert.equal(validateData(d).ok, true);
+  const e = sample(); e.places[0].category = 'casino'; assert.equal(validateData(e).ok, false);
+  const f = sample(); f.places[0].id = 'x-9'; assert.equal(validateData(f).ok, false);
+});
+test('published data.json is valid and has no sample rows', () => {
+  const d = JSON.parse(readFileSync(new URL('../../data/data.json', import.meta.url)));
+  assert.deepEqual(validateData(d).errors, []);
+  assert.equal(JSON.stringify(d).includes('Sample'), false);
 });

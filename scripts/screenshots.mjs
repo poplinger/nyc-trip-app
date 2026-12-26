@@ -1,7 +1,7 @@
 // Takes design screenshots with sample data at a fixed New York time and position.
 import { chromium, devices } from '@playwright/test';
 const base = process.env.BASE || 'http://localhost:8080/';
-const q = '?now=2026-12-15T21:10&lat=40.7781&lng=-73.9817';
+const q = '?data=sample&now=2026-12-15T21:10&lat=40.7781&lng=-73.9817';
 const browser = await chromium.launch({ channel: 'chrome' });
 const errors = [];
 for (const [devName, dev] of [['412', devices['Pixel 7']], ['360', { ...devices['Pixel 7'], viewport: { width: 360, height: 800 } }]]) {
@@ -13,7 +13,7 @@ for (const [devName, dev] of [['412', devices['Pixel 7']], ['360', { ...devices[
   await page.waitForSelector('main');
   await page.waitForSelector('.banner button');
   await page.click('.banner button');
-  const shots = [['home', '#/'], ['restrooms', '#/restrooms'], ['jazz', '#/jazz'], ['around', '#/around'], ['place', '#/place/restroom/r-001']];
+  const shots = [['todo', '#/todo'], ['home', '#/'], ['restrooms', '#/restrooms'], ['jazz', '#/jazz'], ['around', '#/around'], ['place', '#/place/restroom/r-001']];
   await page.waitForTimeout(500);
   for (const [name, hash] of shots) {
     await page.evaluate((h) => { location.hash = h; }, hash);

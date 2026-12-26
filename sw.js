@@ -5,7 +5,7 @@ import { validateData } from './src/logic/validate.js';
 const BUILD = '__BUILD__';
 const SHELL = `shell-${BUILD}`;
 const DATA = 'data';
-const DATA_URL = new URL('data/data.json', self.registration.scope).href;
+const DATA_URLS = ['data/data.json', 'data/sample.json'].map((p) => new URL(p, self.registration.scope).href);
 const MAP_URL = new URL('map/manhattan.pmtiles', self.registration.scope).href;
 
 self.addEventListener('install', (event) => {
@@ -34,7 +34,7 @@ async function notify(msg) {
 }
 
 /** Fetches data.json and caches it only if valid. Returns the response or null. */
-async function refreshData(cachedVersion) {
+async function refreshData(DATA_URL, cachedVersion) {
   try {
     const res = await fetch(DATA_URL, { cache: 'no-store' });
     if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) return null; // e.g. a Wi-Fi login page
@@ -48,15 +48,15 @@ async function refreshData(cachedVersion) {
   }
 }
 
-async function handleData() {
+async function handleData(DATA_URL) {
   const cache = await caches.open(DATA);
   const cached = await cache.match(DATA_URL);
   if (cached) {
     const version = (await cached.clone().json().catch(() => ({}))).dataVersion;
-    refreshData(version); // in the background
+    refreshData(DATA_URL, version); // in the background
     return cached;
   }
-  return (await refreshData(null)) || new Response('{"error":"offline"}', { status: 503, headers: { 'content-type': 'application/json' } });
+  return (await refreshData(DATA_URL, null)) || new Response('{"error":"offline"}', { status: 503, headers: { 'content-type': 'application/json' } });
 }
 
 self.addEventListener('fetch', (event) => {
@@ -65,7 +65,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   const clean = url.origin + url.pathname;
-  if (clean === DATA_URL) { event.respondWith(handleData()); return; }
+  if (DATA_URLS.includes(clean)) { event.respondWith(handleData(clean)); return; }
   if (clean === MAP_URL) return; // range requests go to the network; the saved map is read by the page itself
   event.respondWith((async () => {
     const shell = await caches.open(SHELL);

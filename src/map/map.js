@@ -3,8 +3,9 @@
 // Libraries load only when a map is first shown.
 const MAP_URL = 'map/manhattan.pmtiles';
 const CACHE = 'map';
-const BOUNDS = [[40.68, -74.03], [40.83, -73.90]];
-const ICON = { restroom: '🚻', food: '🍽', jazz: '🎷', venue: '🎷' };
+const BOUNDS = [[40.49, -74.27], [40.92, -73.68]]; // all of NYC; the offline map file covers Manhattan
+import { CATEGORY_ICON } from '../logic/comfort.js';
+const ICON = { restroom: '🚻', food: '🍽', jazz: '🎷', venue: '🎷', coin: '🪙' };
 
 let libs = null;
 function loadScript(src) {
@@ -54,14 +55,14 @@ export function mapHost() {
   let map = null, pinLayer = null, userLayer = null, readyP = null, lastFitKey = '';
   const ready = () => readyP || (readyP = loadLibs().then(async () => {
     const L = window.L;
-    map = L.map(el, { zoomControl: false, attributionControl: true, maxBounds: BOUNDS, maxBoundsViscosity: 0.8, minZoom: 12, maxZoom: 18 }).setView([40.7781, -73.9817], 14);
+    map = L.map(el, { zoomControl: false, attributionControl: true, maxBounds: BOUNDS, maxBoundsViscosity: 0.8, minZoom: 11, maxZoom: 18 }).setView([40.7781, -73.9817], 14);
     map.attributionControl.setPrefix(false);
     window.protomapsL.leafletLayer({ url: await source(), flavor: 'dark', lang: 'en', maxDataZoom: 15, attribution: '© OpenStreetMap contributors, Protomaps' }).addTo(map);
     pinLayer = L.layerGroup().addTo(map); userLayer = L.layerGroup().addTo(map);
   }));
   function pin(item, onOpen) {
     const L = window.L;
-    const dot = document.createElement('span'); dot.className = `pin pin-${item.kind}`; dot.textContent = ICON[item.kind] || '•';
+    const dot = document.createElement('span'); dot.className = `pin pin-${item.kind}`; dot.textContent = (item.kind === 'todo' ? CATEGORY_ICON[item.place.category] : ICON[item.kind]) || '•';
     const m = L.marker([item.place.lat, item.place.lng], { icon: L.divIcon({ html: dot, className: 'pin-wrap', iconSize: [40, 40], iconAnchor: [20, 20] }), keyboard: true, title: item.place.name });
     const box = document.createElement('div'); box.className = 'pop';
     const name = document.createElement('b'); name.textContent = item.place.name;

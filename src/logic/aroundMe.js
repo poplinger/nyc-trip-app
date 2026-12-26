@@ -11,7 +11,7 @@ import { comfortTags } from './comfort.js';
  */
 export function aroundMe(data, ctx) {
   const { pos, nowMs, radiusMin = 10, fullOnly = true } = ctx;
-  const cats = { restroom: true, food: true, jazz: true, ...(ctx.categories || {}) };
+  const cats = { restroom: true, food: true, jazz: true, todo: true, coin: true, ...(ctx.categories || {}) };
   if (!pos) return { items: [], closedNearby: 0, fallback: [], needLocation: true };
 
   const eligible = [];
@@ -26,6 +26,10 @@ export function aroundMe(data, ctx) {
   };
   if (cats.restroom) for (const r of data.restrooms || []) if (!fullOnly || r.privacy === 'full') consider('restroom', r);
   if (cats.food) for (const f of data.food || []) consider('food', f);
+  for (const p of data.places || []) {
+    const kind = placeKind(p);
+    if (cats[kind]) consider(kind, p);
+  }
   if (cats.jazz) {
     const venuesById = Object.fromEntries((data.venues || []).map((v) => [v.id, v]));
     for (const { venue, show } of tonightVenues(data.shows || [], venuesById, nowMs)) {
@@ -36,7 +40,7 @@ export function aroundMe(data, ctx) {
   const items = eligible.filter((e) => e.walk <= radiusMin).sort(byWalk);
   let fallback = [];
   if (items.length === 0) {
-    for (const kind of ['restroom', 'food', 'jazz']) {
+    for (const kind of ['restroom', 'food', 'jazz', 'todo', 'coin']) {
       fallback.push(...eligible.filter((e) => e.kind === kind).sort(byWalk).slice(0, 3));
     }
     fallback = fallback.sort(byWalk);
@@ -48,6 +52,8 @@ export function aroundMe(data, ctx) {
  * Everything worth a pin on the home map, with or without a position:
  * open (or unknown-hours) restrooms (full privacy only by default) and food, plus tonight's jazz venues.
  */
+export function placeKind(p) { return p.category === 'coinstar' ? 'coin' : 'todo'; }
+
 export function mapItems(data, { pos = null, nowMs, fullOnly = true }) {
   const out = [];
   const add = (kind, place) => {
@@ -57,6 +63,7 @@ export function mapItems(data, { pos = null, nowMs, fullOnly = true }) {
   };
   for (const r of data.restrooms || []) if (!fullOnly || r.privacy === 'full') add('restroom', r);
   for (const f of data.food || []) add('food', f);
+  for (const p of data.places || []) add(placeKind(p), p);
   const venuesById = Object.fromEntries((data.venues || []).map((v) => [v.id, v]));
   for (const { venue, show } of tonightVenues(data.shows || [], venuesById, nowMs)) {
     out.push({ kind: 'jazz', place: venue, show, startMs: showTimes(show).startMs, walk: pos ? walkMin(pos, venue) : null });

@@ -8,8 +8,8 @@ const GROUP = { open: 0, unknown: 1, closesBeforeArrival: 2, closed: 3 };
 
 export function arrivalInfo(place, pos, nowMs) {
   const walk = pos ? walkMin(pos, place) : null;
-  const status = openStatus(place.hours, place.overrides, nowMs);
-  const arrival = walk == null ? status : openStatus(place.hours, place.overrides, nowMs + walk * 60000);
+  const status = openStatus(place.hours ?? null, place.overrides, nowMs);
+  const arrival = walk == null ? status : openStatus(place.hours ?? null, place.overrides, nowMs + walk * 60000);
   let group;
   if (status.state === 'unknown') group = 'unknown';
   else if (status.state === 'closed') group = 'closed';

@@ -7,13 +7,16 @@ import { nyParts } from '../logic/nytime.js';
 import { statusText } from './restrooms.js';
 import { mapHost } from '../map/map.js';
 import { toPins } from './mapItems.js';
-const ICON = { restroom: '🚻', food: '🍽', jazz: '🎷' };
+import { CATEGORY_ICON, CATEGORY_LABEL } from '../logic/comfort.js';
+const ICON = { restroom: '🚻', food: '🍽', jazz: '🎷', coin: '🪙' };
 function item(it) {
-  const meta = it.kind === 'jazz' ? `${it.show.artist}, ${fmtTime(nyParts(it.startMs).minutes)}` : statusText(it.status).text;
+  const meta = it.kind === 'jazz' ? `${it.show.artist}, ${fmtTime(nyParts(it.startMs).minutes)}`
+    : (it.kind === 'todo' || it.kind === 'coin') ? `${CATEGORY_LABEL[it.place.category]}. ${it.status.state === 'unknown' ? 'Hours not checked' : statusText(it.status).text}`
+    : statusText(it.status).text;
   const kindPath = it.kind === 'jazz' ? 'venue' : it.kind;
   return h('li', {}, h('a', { class: `row ${it.kind}`, href: `#/place/${kindPath}/${it.place.id}` },
     h('span', { class: 'stripe' }),
-    h('span', {}, h('div', { class: 'name' }, `${ICON[it.kind]} `, it.place.name), h('div', { class: 'meta', text: meta }), tagList(it.tags)),
+    h('span', {}, h('div', { class: 'name' }, `${it.kind === 'todo' ? CATEGORY_ICON[it.place.category] : ICON[it.kind]} `, it.place.name), h('div', { class: 'meta', text: meta }), tagList(it.tags)),
     h('span', { class: 'walk' }, String(it.walk), h('small', { text: 'min walk' }))));
 }
 export function renderAround(state, root, actions) {
@@ -35,7 +38,7 @@ export function renderAround(state, root, actions) {
     topbar(state, actions, { title: 'Around me', back: true }),
     h('div', { class: 'around-controls' },
       h('div', { class: 'segs', role: 'group', 'aria-label': 'View' }, seg('map', 'Map'), seg('both', 'Both'), seg('list', 'List')),
-      h('div', { class: 'filters' }, toggle('restroom', '🚻 Restrooms'), toggle('food', '🍽 Food'), toggle('jazz', '🎷 Jazz'))),
+      h('div', { class: 'filters' }, toggle('restroom', '🚻 Restrooms'), toggle('food', '🍽 Food'), toggle('jazz', '🎷 Jazz'), toggle('todo', '🎟 To do'), toggle('coin', '🪙 Coinstar'))),
     view !== 'list' ? host.el : null,
     view !== 'map' ? h('main', {}, list, r && r.closedNearby ? h('p', { class: 'footnote', text: `${r.closedNearby} closed nearby` }) : null) : null);
 }

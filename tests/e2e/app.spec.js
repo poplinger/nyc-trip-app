@@ -10,7 +10,7 @@ test('home is the map with three buttons at least 48 px, no console errors, CSP 
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
   await go(page, '#/');
-  await expect(page.locator('.door')).toHaveCount(3);
+  await expect(page.locator('.door')).toHaveCount(4);
   for (const box of await page.locator('.door').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()))) expect(box.height).toBeGreaterThanOrEqual(48);
   await expect(page.locator('.home-map.leaflet-container')).toBeVisible();
   await expect(page.locator('.pin').first()).toBeVisible({ timeout: 10000 });
@@ -64,7 +64,7 @@ test('place card: Go link has destination only; rating survives a reload', async
 test('location denied: the spot picker opens and works', async ({ browser }) => {
   const ctx = await browser.newContext({ permissions: [] });
   const page = await ctx.newPage();
-  await page.goto('?now=2026-12-15T21:10#/around');
+  await page.goto('?data=sample&now=2026-12-15T21:10#/around');
   await page.waitForSelector('main');
   await expect(page.getByText('Where are you?').first()).toBeVisible();
   await page.locator('.empty .btn, .sheet').first().click().catch(() => {});
@@ -94,11 +94,11 @@ test('back button returns to the previous screen inside the app', async ({ page 
   await page.goBack();
   await expect(page.locator('.topbar h1')).toHaveText('Restrooms');
   await page.locator('.back').click();
-  await expect(page.locator('.door')).toHaveCount(3);
+  await expect(page.locator('.door')).toHaveCount(4);
 });
 
 test('accessibility scan: no serious or critical issues on each screen', async ({ page }) => {
-  for (const hash of ['#/', '#/restrooms', '#/jazz', '#/around', '#/place/restroom/r-001', '#/settings']) {
+  for (const hash of ['#/', '#/restrooms', '#/jazz', '#/around', '#/todo', '#/place/restroom/r-001', '#/place/todo/p-001', '#/settings']) {
     await go(page, hash);
     await page.waitForTimeout(500);
     const r = await new AxeBuilder({ page }).exclude('.leaflet-container').analyze();
@@ -137,7 +137,7 @@ test('offline without the saved map: Go falls back to the Google Maps link', asy
 });
 
 test('data update: new version offered by a banner; broken data is ignored', async ({ page }) => {
-  const file = 'data/data.json';
+  const file = 'data/sample.json';
   const original = readFileSync(file, 'utf8');
   try {
     await go(page, '#/');
@@ -166,7 +166,7 @@ test('service worker registers and validates data under the /nyc-trip-app/ path'
   const scope = await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).scope);
   expect(scope).toBe('http://localhost:8081/nyc-trip-app/');
   await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-  const cached = await page.evaluate(async () => !!(await (await caches.open('data')).match('http://localhost:8081/nyc-trip-app/data/data.json')));
+  const cached = await page.evaluate(async () => !!(await (await caches.open('data')).match('http://localhost:8081/nyc-trip-app/data/sample.json')));
   expect(cached).toBe(true);
 });
 
@@ -177,4 +177,23 @@ test('installable: manifest with icons, standalone display, service worker in co
   expect(m.icons.map((i) => i.sizes)).toEqual(expect.arrayContaining(['192x192', '512x512']));
   expect(m.icons.some((i) => i.purpose === 'maskable')).toBe(true);
   await swReady(page);
+});
+
+test('things to do and Coinstar: grouped list, place card with address, pins on the map', async ({ page }) => {
+  await go(page, '#/todo');
+  await expect(page.locator('.topbar h1')).toHaveText('Things to do');
+  await expect(page.locator('.row', { hasText: 'Sample Deco Lobby' })).toBeVisible();
+  await page.getByRole('button', { name: 'Coinstar', exact: true }).click();
+  await expect(page.locator('.row', { hasText: 'Coinstar: Sample Market' })).toBeVisible();
+  await page.locator('.row').first().click();
+  await expect(page.locator('.facts')).toContainText('3 Sample St');
+  await go(page, '#/');
+  await expect(page.locator('.pin-todo').first()).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('.pin-coin').first()).toBeVisible();
+});
+
+test('published data loads without the sample switch', async ({ page }) => {
+  await page.goto('?now=2026-12-26T14:00&lat=40.7850&lng=-73.9510#/todo');
+  await expect(page.locator('.row', { hasText: 'Chrysler Building' })).toBeVisible();
+  await expect(page.locator('.row', { hasText: 'Sample' })).toHaveCount(0);
 });

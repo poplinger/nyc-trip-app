@@ -57,6 +57,16 @@ export const SCHEMA = {
       priceRange: [str(40), false], youtube: [url, false], instagram: [url, false], tickets: [url, false],
     },
   },
+  places: {
+    optional: true,
+    prefix: ['p-', 'c-'],
+    fields: {
+      id: [str(10), true], name: [str(80), true],
+      category: [enumOf('show', 'art', 'food', 'shop', 'thrift', 'electronics', 'hardware', 'deco', 'lights', 'pops', 'coinstar'), true],
+      area: [str(40), true], lat: [num, true], lng: [num, true], address: [str(120), true], transit: [str(120), false],
+      hours: [hours, false], overrides: [overrides, false], notes: [str(400), false], url: [url, false], confidence: [confidence, true],
+    },
+  },
   food: {
     prefix: 'f-',
     fields: {
@@ -81,6 +91,7 @@ export function validateData(d) {
 
   for (const [table, def] of Object.entries(SCHEMA)) {
     const rows = d[table];
+    if (rows === undefined && def.optional) continue;
     if (!Array.isArray(rows)) { err(table, '-', '-', 'must be a list'); continue; }
     const ids = new Set();
     for (const row of rows) {
@@ -93,7 +104,8 @@ export function validateData(d) {
         if (!rule.check(row[field])) err(table, id, field, rule.msg);
       }
       if (typeof row.id === 'string') {
-        if (!row.id.startsWith(def.prefix)) err(table, id, 'id', `must start with ${def.prefix}`);
+        const prefixes = [].concat(def.prefix);
+        if (!prefixes.some((pre) => row.id.startsWith(pre))) err(table, id, 'id', `must start with ${prefixes.join(' or ')}`);
         if (ids.has(row.id)) err(table, id, 'id', 'is used twice');
         ids.add(row.id);
       }

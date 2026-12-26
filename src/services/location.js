@@ -2,6 +2,7 @@
 import { load, save } from './storage.js';
 import { now } from './clock.js';
 export const SPOTS = [
+  { key: 'ues', label: 'Upper East Side', lat: 40.7850, lng: -73.9510 },
   { key: 'uws', label: 'Upper West Side', lat: 40.7810, lng: -73.9790 },
   { key: 'lincoln', label: 'Lincoln Center', lat: 40.7725, lng: -73.9835 },
   { key: 'midtown', label: 'Midtown', lat: 40.7580, lng: -73.9855 },
